@@ -1,0 +1,661 @@
+/* =========================================
+   BAYYAN ENGLISH - ROYAL BLUE THEME
+   Overrides Spanish green colors
+========================================= */
+
+.english-course {
+  background: #f2f8ff;
+  color: #203451;
+}
+
+.course-header {
+  background: #ffffff;
+  border-color: #dce9f8;
+}
+
+.course-brand {
+  color: #2563eb;
+}
+
+.course-back {
+  color: #7187a5;
+}
+
+.course-xp {
+  background: #fff5d9;
+  color: #b78300;
+}
+
+/* LESSON */
+
+.lesson-screen {
+  background: #ffffff;
+  border-color: #dce9f8;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.06);
+}
+
+.lesson-progress-track {
+  background: #e5efff;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+
+.course-label {
+  color: #2563eb;
+}
+
+.course-main-button {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border-bottom-color: #1746b0;
+}
+
+.course-main-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.course-main-button:disabled {
+  background: #cbd8e9;
+  border-bottom-color: #aabbd1;
+}
+
+/* VOCABULARY */
+
+.vocabulary-card {
+  background: #f0f7ff;
+  border-color: #d7e8ff;
+}
+
+.vocabulary-card h1 {
+  color: #2563eb;
+}
+
+.listen-button {
+  background: #e7f3ff;
+  border-color: #c8e2ff;
+  color: #1761c5;
+}
+
+.listen-button:hover {
+  background: #d8ebff;
+}
+
+.example-box {
+  background: #edf6ff;
+}
+
+.answer-option {
+  border-color: #dce9f8;
+  color: #203451;
+}
+
+.answer-option:hover:not(:disabled),
+.answer-option.selected {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.answer-feedback.correct {
+  background: #e7f8ef;
+  color: #16834b;
+}
+
+.answer-feedback.wrong {
+  background: #fff0e9;
+  color: #c45a32;
+}
+
+/* SENTENCE BUILDER */
+
+.sentence-answer {
+  border-color: #93c5fd;
+}
+
+.sentence-answer button {
+  background: #e5f1ff;
+  color: #1d5fbd;
+}
+
+/* RESULTS */
+
+.lesson-result h2 {
+  color: #2563eb;
+}
+
+/* WORLD MAP */
+
+.world-map {
+  border-color: #bfdbfe;
+  background-color: #7dd3fc;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(255,255,255,0.7) 0 35px, transparent 36px),
+    linear-gradient(
+      180deg,
+      #7dd3fc 0%,
+      #dbeafe 48%,
+      #a5d8f5 48%,
+      #60a5fa 100%
+    );
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.12);
+}
+
+.world-map::before {
+  background: rgba(37, 99, 235, 0.15);
+}
+
+.world-map::after {
+  background: rgba(255, 232, 126, 0.8);
+}
+
+.world-map-title {
+  color: #174ea6;
+}
+
+.world-node.unlocked {
+  border-bottom-color: #2563eb;
+  color: #203451;
+}
+
+.world-node.locked {
+  background: #d9e4f2;
+  color: #7b8da5;
+}
+
+/* AI CREATOR */
+
+.ai-creator-panel {
+  background:
+    radial-gradient(circle at top right, #dbeafe 0%, transparent 42%),
+    linear-gradient(145deg, #ffffff, #f1f7ff);
+  box-shadow:
+    0 20px 45px rgba(37, 99, 235, 0.13),
+    0 7px 0 rgba(37, 99, 235, 0.08);
+}
+
+.ai-creator-panel:hover {
+  box-shadow:
+    0 25px 50px rgba(37, 99, 235, 0.17),
+    0 7px 0 rgba(37, 99, 235, 0.08);
+}
+
+.ai-creator-icon {
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+.ai-creator-badge {
+  border-color: #bfdbfe;
+  background: #eaf3ff;
+  color: #2563eb;
+}
+
+.ai-creator-panel h2 {
+  color: #1e4fa8;
+}
+
+.ai-creator-panel > p {
+  color: #7186a3;
+}
+
+.ai-creator-label {
+  color: #365578;
+}
+
+.ai-creator-input-wrap {
+  border-color: #d4e5fb;
+  background: #f5f9ff;
+}
+
+.ai-creator-input-wrap:focus-within {
+  border-color: #3b82f6;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.ai-creator-input-wrap > span {
+  color: #3b82f6;
+}
+
+.ai-creator-input-wrap input {
+  color: #203451;
+}
+
+.ai-create-button {
+  border-bottom-color: #1746b0;
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.2);
+}
+
+.ai-create-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+  box-shadow: 0 12px 22px rgba(37, 99, 235, 0.25);
+}
+
+/* ACTIVITIES */
+
+.activity-description {
+  color: #7186a3;
+}
+
+.option-letter {
+  background: #e8f2ff;
+  color: #2563eb;
+}
+
+.answer-option.selected {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+/* LISTENING */
+
+.listening-card {
+  border-color: #bfdbfe;
+  background:
+    radial-gradient(circle at 15% 20%, #dbeafe 0 45px, transparent 46px),
+    linear-gradient(145deg, #f5faff, #e7f2ff);
+}
+
+.listening-small-label {
+  color: #6683a8;
+}
+
+.big-audio-button {
+  background: linear-gradient(145deg, #38bdf8, #2563eb);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+}
+
+.big-audio-button:hover {
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.3);
+}
+
+.listening-option {
+  border-color: #dce9f8;
+  color: #203451;
+}
+
+.listening-option:hover:not(:disabled) {
+  border-color: #93c5fd;
+  background: #f2f8ff;
+}
+
+.listening-option.selected {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.listening-option.option-correct {
+  border-color: #22c55e;
+  background: #e7f8ef;
+  color: #16834b;
+}
+
+/* SENTENCE BUILDER */
+
+.sentence-audio-button {
+  border-color: #bfdbfe;
+  background: #eaf3ff;
+  color: #2563eb;
+}
+
+.sentence-audio-button:hover {
+  background: #dbeafe;
+}
+
+.builder-answer-area {
+  border-color: #93c5fd;
+  background: #f5faff;
+}
+
+.builder-word {
+  border-color: #d3e5fb;
+  border-bottom-color: #b7d1f1;
+  color: #244b7a;
+}
+
+.builder-word:hover:not(:disabled) {
+  border-color: #60a5fa;
+  background: #eff6ff;
+}
+
+.builder-word.selected-word {
+  border-color: #bfdbfe;
+  border-bottom-color: #93c5fd;
+  background: #e5f1ff;
+  color: #1d5fbd;
+}
+
+.selected-word span {
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+}
+
+.builder-word-bank {
+  background: #edf5ff;
+}
+
+.builder-reset-button {
+  border-color: #dce9f8;
+  color: #7186a3;
+}
+
+/* CONVERSATION */
+
+.conversation-card {
+  border-color: #bfdbfe;
+  background: linear-gradient(145deg, #eff6ff, #ffffff);
+}
+
+/* CELEBRATION */
+
+.celebration-success {
+  border-color: #bfdbfe;
+  background:
+    radial-gradient(circle at 10% 15%, #fff1ad 0 35px, transparent 36px),
+    radial-gradient(circle at 90% 80%, #dbeafe 0 55px, transparent 56px),
+    linear-gradient(145deg, #f5faff, #e5f1ff);
+}
+
+.celebration-mascot {
+  box-shadow: 0 9px 25px rgba(37, 99, 235, 0.13);
+}
+
+.celebration-speech strong {
+  color: #2563eb;
+}
+
+.celebration-reward {
+  background: #fff8d9;
+  border-color: #f4dfa0;
+  color: #a87b08;
+}
+
+/* REDESIGNED VOCABULARY */
+
+.redesigned-vocabulary-card {
+  border-color: #bfdbfe;
+  background:
+    radial-gradient(circle at 90% 5%, #dbeafe 0 70px, transparent 71px),
+    linear-gradient(145deg, #fbfdff, #edf5ff);
+}
+
+.vocabulary-level {
+  background: #e1efff;
+  color: #2563eb;
+}
+
+.word-coach-bubble {
+  border-color: #bfdbfe;
+  color: #4d6e98;
+}
+
+.word-spotlight h1 {
+  color: #2563eb;
+}
+
+.vocabulary-audio-button {
+  border-color: #bfdbfe;
+  background: #e5f1ff;
+  color: #2563eb;
+}
+
+.word-meaning-card {
+  border-color: #dce9f8;
+}
+
+.word-meaning-card > strong {
+  color: #244b7a;
+}
+
+.word-example-card {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+
+.example-heading {
+  color: #2563eb;
+}
+
+.word-example-card > strong {
+  color: #244b7a;
+}
+
+.example-audio-button {
+  border-color: #bfdbfe;
+  color: #2563eb;
+}
+
+.example-audio-button:hover {
+  background: #e5f1ff;
+}
+
+/* XP & LEVEL */
+
+.player-xp-card {
+  border-color: #dce9f8;
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.06);
+}
+
+.player-level-number {
+  color: #203451;
+}
+
+.level-progress-track {
+  background: #e5efff;
+}
+
+.level-progress-fill {
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+
+.player-streak {
+  color: #61748e;
+}
+
+.xp-level-badge {
+  background: #e5f1ff;
+  color: #2563eb;
+}
+
+.xp-notice {
+  background: #e5f1ff;
+  color: #1d5fbd;
+}
+
+.result-level-card {
+  background: #f0f7ff;
+  border-color: #dce9f8;
+}
+
+.result-level-card > strong {
+  color: #2563eb;
+}
+
+/* DARK MODE */
+
+.dark .english-course,
+.english-course.dark {
+  background: #0d1728;
+  color: #e2ecfa;
+}
+
+.dark .course-header,
+.english-course.dark .course-header {
+  background: #142238;
+  border-color: #263b58;
+}
+
+.dark .lesson-screen,
+.english-course.dark .lesson-screen,
+.dark .player-xp-card,
+.english-course.dark .player-xp-card {
+  background: #17263d;
+  border-color: #2b4261;
+  color: #e2ecfa;
+}
+
+.dark .vocabulary-card,
+.english-course.dark .vocabulary-card,
+.dark .redesigned-vocabulary-card,
+.english-course.dark .redesigned-vocabulary-card {
+  background: #1a2b43;
+  border-color: #304967;
+}
+
+.dark .answer-option,
+.english-course.dark .answer-option,
+.dark .listening-option,
+.english-course.dark .listening-option,
+.dark .word-meaning-card,
+.english-course.dark .word-meaning-card {
+  background: #1c2e48;
+  border-color: #344d6d;
+  color: #e2ecfa;
+}
+
+.dark .example-box,
+.english-course.dark .example-box,
+.dark .word-example-card,
+.english-course.dark .word-example-card,
+.dark .builder-word-bank,
+.english-course.dark .builder-word-bank {
+  background: #203550;
+  color: #d7e7fa;
+}
+
+.dark .builder-answer-area,
+.english-course.dark .builder-answer-area,
+.dark .listening-card,
+.english-course.dark .listening-card {
+  background: #1a2b43;
+  border-color: #45658c;
+}
+
+.dark .builder-word,
+.english-course.dark .builder-word {
+  background: #263d5c;
+  border-color: #45658c;
+  color: #dcecff;
+}
+
+.dark .builder-word.selected-word,
+.english-course.dark .builder-word.selected-word {
+  background: #244d83;
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+.dark .ai-creator-panel,
+.english-course.dark .ai-creator-panel {
+  background: linear-gradient(145deg, #1a2b43, #203957);
+  border-color: #36577c;
+}
+
+.dark .ai-creator-panel h2,
+.english-course.dark .ai-creator-panel h2 {
+  color: #93c5fd;
+}
+
+.dark .ai-creator-panel > p,
+.english-course.dark .ai-creator-panel > p {
+  color: #b1c6df;
+}
+
+.dark .ai-creator-input-wrap,
+.english-course.dark .ai-creator-input-wrap {
+  background: #142238;
+  border-color: #36577c;
+}
+
+.dark .ai-creator-input-wrap input,
+.english-course.dark .ai-creator-input-wrap input {
+  color: #ffffff;
+}
+
+.dark .conversation-card,
+.english-course.dark .conversation-card {
+  background: #1a2b43;
+  border-color: #36577c;
+}
+
+.dark .word-coach-bubble,
+.english-course.dark .word-coach-bubble {
+  background: #263d5c;
+  border-color: #45658c;
+  color: #dcecff;
+}
+
+.dark .world-map,
+.english-course.dark .world-map {
+  border-color: #36577c;
+}
+
+.dark .world-map-title,
+.english-course.dark .world-map-title {
+  color: #ffffff;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+}
+
+.dark .world-node.unlocked,
+.english-course.dark .world-node.unlocked {
+  background: #203957;
+  color: #ffffff;
+}
+
+.dark .celebration-success,
+.english-course.dark .celebration-success {
+  background: linear-gradient(145deg, #172d48, #203957);
+  border-color: #36577c;
+}
+
+.dark .celebration-speech p,
+.english-course.dark .celebration-speech p {
+  color: #c3d5e9;
+}
+
+.dark .result-level-card,
+.english-course.dark .result-level-card {
+  background: #203550;
+  border-color: #36577c;
+}
+
+.dark .result-level-card > strong,
+.english-course.dark .result-level-card > strong {
+  color: #93c5fd;
+}
+
+/* English Course - Full Screen */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+.english-course {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding-bottom: 50px;
+  overflow-x: hidden;
+}
+
+.english-course .course-container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 35px 4%;
+}
+
+.english-course .course-header {
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .english-course .course-container {
+    padding: 22px 4%;
+  }
+}

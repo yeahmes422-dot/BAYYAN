@@ -1,0 +1,1252 @@
+.french-course {
+  min-height: 100vh;
+  background: #f4f6ff;
+  color: #292c49;
+  padding-bottom: 50px;
+  direction: rtl;
+  font-family: inherit;
+}
+
+.french-course * {
+  box-sizing: border-box;
+}
+
+.french-course .course-header {
+  min-height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-bottom: 1px solid #e7e9f5;
+}
+
+.french-course .course-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #5268bd;
+  font-size: 21px;
+  font-weight: 900;
+  text-decoration: none;
+  direction: ltr;
+}
+
+.french-course .brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #5268bd, #8a78d6);
+  color: white;
+}
+
+.french-course .course-header-center {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #555b83;
+  font-weight: 700;
+}
+
+.french-course .french-flag {
+  font-size: 25px;
+}
+
+.french-course .course-xp {
+  padding: 10px 16px;
+  background: #fff4d9;
+  border-radius: 30px;
+  color: #a36b13;
+  font-weight: 900;
+}
+
+.french-course .course-container {
+  width: min(1100px, 90%);
+  margin: 35px auto;
+}
+
+.french-course .course-top-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.french-course .course-eyebrow {
+  color: #7582bd;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  direction: ltr;
+  display: block;
+}
+
+.french-course .course-top-info h1 {
+  margin: 9px 0;
+  color: #30375e;
+  font-size: clamp(25px, 4vw, 36px);
+}
+
+.french-course .course-top-info p {
+  color: #777c99;
+  margin: 0;
+  line-height: 1.8;
+}
+
+.french-course .level-card {
+  width: 235px;
+  flex-shrink: 0;
+  padding: 17px;
+  border: 1px solid #e5e8f6;
+  border-radius: 17px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.french-course .level-card > span {
+  color: #7b80a0;
+  font-size: 13px;
+}
+
+.french-course .level-card strong {
+  color: #5268bd;
+  font-size: 21px;
+}
+
+.french-course .level-progress,
+.french-course .lesson-progress-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e9ebf7;
+}
+
+.french-course .level-progress span,
+.french-course .lesson-progress-track span {
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #5268bd, #9b82df);
+  transition: width 0.3s ease;
+}
+
+.french-course .level-card small {
+  color: #8b8fa9;
+  font-size: 11px;
+}
+
+.french-course .course-notice {
+  min-height: 25px;
+  margin: 10px 0;
+  text-align: center;
+  color: #5968a9;
+  font-weight: 700;
+}
+
+.french-course .world-map {
+  overflow: hidden;
+  border-radius: 25px;
+  border: 1px solid #e0e5fa;
+  background: white;
+  box-shadow: 0 12px 35px rgba(67, 79, 139, 0.08);
+}
+
+.french-course .world-scenery {
+  position: relative;
+  min-height: 330px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #c8e5ff 0%,
+    #e5efff 64%,
+    #c9e8d0 64%,
+    #a8d9b4 100%
+  );
+}
+
+.french-course .paris-sun {
+  position: absolute;
+  top: 25px;
+  right: 12%;
+  font-size: 48px;
+}
+
+.french-course .paris-cloud {
+  position: absolute;
+  font-size: 45px;
+  opacity: 0.8;
+}
+
+.french-course .cloud-one {
+  top: 30px;
+  left: 15%;
+}
+
+.french-course .cloud-two {
+  top: 95px;
+  left: 42%;
+  font-size: 32px;
+}
+
+.french-course .paris-tower {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 135px;
+  filter: drop-shadow(0 5px 4px rgba(60, 69, 100, 0.15));
+}
+
+.french-course .paris-buildings {
+  position: absolute;
+  right: 7%;
+  bottom: 60px;
+  left: 7%;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  font-size: 65px;
+}
+
+.french-course .world-character {
+  position: absolute;
+  bottom: 45px;
+  right: 22%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.french-course .fox-character {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border: 4px solid white;
+  border-radius: 25px;
+  background: #fff;
+  font-size: 43px;
+  box-shadow: 0 7px 15px #536b7650;
+}
+
+.french-course .character-speech {
+  max-width: 220px;
+  padding: 12px 16px;
+  border-radius: 15px 15px 15px 3px;
+  background: white;
+  color: #4e598d;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 5px 15px #536b7620;
+}
+
+.french-course .world-path {
+  position: absolute;
+  bottom: 22px;
+  left: 20%;
+  display: flex;
+  gap: 25px;
+  font-size: 25px;
+}
+
+.french-course .world-intro {
+  padding: 28px 35px 35px;
+  text-align: center;
+}
+
+.french-course .world-tag {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 30px;
+  background: #edf0ff;
+  color: #6474bb;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.french-course .world-intro h2 {
+  margin: 15px 0 8px;
+  color: #333c70;
+  font-size: 27px;
+}
+
+.french-course .world-intro p {
+  margin: 0 auto 20px;
+  max-width: 570px;
+  color: #777c99;
+  line-height: 1.9;
+}
+
+.french-course .course-primary-btn {
+  min-height: 48px;
+  padding: 12px 27px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #5268bd, #8274d2);
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(82, 104, 189, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.french-course .course-primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgba(82, 104, 189, 0.28);
+}
+
+.french-course button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.french-course .ai-creator-panel {
+  margin-top: 25px;
+  padding: 25px;
+  border: 1px solid #e2e4f5;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #fff, #f0efff);
+}
+
+.french-course .ai-label {
+  color: #7664bf;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  direction: ltr;
+  display: block;
+}
+
+.french-course .ai-creator-panel h3 {
+  margin: 8px 0;
+  color: #414a80;
+}
+
+.french-course .ai-creator-panel p {
+  margin: 0;
+  color: #8589a4;
+  font-size: 13px;
+}
+
+.french-course .ai-input-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.french-course .ai-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #dfe2f3;
+  border-radius: 11px;
+  outline: none;
+  background: white;
+  font-family: inherit;
+}
+
+.french-course .ai-input-row input:focus {
+  border-color: #7886cb;
+}
+
+.french-course .ai-input-row button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 11px;
+  background: #6678c1;
+  color: white;
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.french-course .lesson-progress {
+  padding: 22px;
+  margin-bottom: 25px;
+  border: 1px solid #e6e8f5;
+  border-radius: 18px;
+  background: white;
+}
+
+.french-course .lesson-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #59628e;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.french-course .lesson-stage-list {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.french-course .lesson-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: #a2a5ba;
+  text-align: center;
+}
+
+.french-course .lesson-stage span {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eff0f7;
+  font-weight: 800;
+}
+
+.french-course .lesson-stage.active {
+  color: #596cb9;
+}
+
+.french-course .lesson-stage.active span {
+  background: #e8ebff;
+  color: #5369bb;
+}
+
+.french-course .lesson-stage small {
+  font-size: 11px;
+}
+
+.french-course .lesson-screen {
+  padding: 35px;
+  border: 1px solid #e5e7f4;
+  border-radius: 22px;
+  background: white;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(67, 79, 139, 0.05);
+}
+
+.french-course .lesson-kicker {
+  color: #7783c3;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.french-course .lesson-screen h2 {
+  margin: 12px 0;
+  color: #353d70;
+  font-size: 26px;
+}
+
+.french-course .lesson-description {
+  color: #8589a4;
+  line-height: 1.8;
+}
+
+.french-course .vocabulary-card {
+  width: min(500px, 100%);
+  margin: 25px auto;
+  padding: 30px;
+  border: 1px solid #e1e4fa;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #f7f7ff, #edf0ff);
+}
+
+.french-course .word-number {
+  color: #8b90b2;
+  font-size: 12px;
+}
+
+.french-course .vocabulary-card h3 {
+  margin: 20px 0 5px;
+  color: #5268bd;
+  font-size: 39px;
+  direction: ltr;
+}
+
+.french-course .word-pronunciation {
+  color: #8176c4;
+  font-weight: 700;
+}
+
+.french-course .word-meaning {
+  margin: 17px 0;
+  color: #3e466f;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.french-course .word-example {
+  color: #777d9d;
+  direction: ltr;
+}
+
+.french-course .audio-button {
+  margin: 10px 0;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #dfe5ff;
+  color: #5268bd;
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.french-course .listening-card {
+  width: min(550px, 100%);
+  margin: 25px auto;
+  padding: 30px;
+  border-radius: 20px;
+  background: #f1f2ff;
+}
+
+.french-course .listening-icon {
+  font-size: 48px;
+}
+
+.french-course .listening-card h3 {
+  margin: 18px 0;
+  color: #4c5da7;
+  direction: ltr;
+}
+
+.french-course .listening-translation {
+  margin-top: 15px;
+  color: #8589a4;
+}
+
+.french-course .quiz-card {
+  max-width: 620px;
+  margin: 25px auto 0;
+  padding: 28px;
+  border: 1px solid #e7e8f5;
+  border-radius: 20px;
+  background: #fafaff;
+}
+
+.french-course .quiz-count {
+  color: #858bb0;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.french-course .quiz-card h3 {
+  margin: 20px 0;
+  color: #454e83;
+}
+
+.french-course .answer-options {
+  display: grid;
+  gap: 12px;
+}
+
+.french-course .answer-option {
+  min-height: 52px;
+  padding: 12px;
+  border: 1px solid #dfe3f5;
+  border-radius: 12px;
+  background: white;
+  color: #4d5686;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.french-course .answer-option:hover {
+  border-color: #8290d2;
+  background: #f5f6ff;
+}
+
+.french-course .answer-option.correct {
+  border-color: #79bd9c;
+  background: #e9f8ef;
+  color: #287b52;
+}
+
+.french-course .answer-option.incorrect {
+  border-color: #e5a0a0;
+  background: #fff0f0;
+  color: #b44e4e;
+}
+
+.french-course .quiz-feedback {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #f0f1ff;
+  color: #5867a9;
+}
+
+.french-course .quiz-feedback p {
+  color: #8186a2;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.french-course .quiz-feedback .course-primary-btn {
+  margin-top: 8px;
+}
+
+.french-course .sentence-builder {
+  max-width: 650px;
+  margin: 25px auto 0;
+}
+
+.french-course .sentence-answer {
+  min-height: 100px;
+  padding: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border: 2px dashed #c9cfee;
+  border-radius: 15px;
+  background: #f8f8ff;
+}
+
+.french-course .empty-sentence {
+  color: #a1a5bc;
+  font-size: 13px;
+}
+
+.french-course .built-word,
+.french-course .sentence-word-bank button {
+  padding: 12px 18px;
+  border: 1px solid #d9def7;
+  border-radius: 11px;
+  background: white;
+  color: #5268bd;
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.french-course .sentence-word-bank {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.french-course .conversation-card {
+  max-width: 650px;
+  margin: 25px auto 0;
+  padding: 25px;
+  border-radius: 20px;
+  background: #f7f7ff;
+}
+
+.french-course .conversation-character {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  border-radius: 15px;
+  background: white;
+  text-align: right;
+}
+
+.french-course .conversation-character > span {
+  font-size: 45px;
+}
+
+.french-course .conversation-character > div {
+  flex: 1;
+}
+
+.french-course .conversation-character small {
+  color: #969ab1;
+}
+
+.french-course .conversation-character h3 {
+  color: #4c5da7;
+  direction: ltr;
+  text-align: right;
+}
+
+.french-course .conversation-character button {
+  padding: 9px;
+  border: none;
+  border-radius: 10px;
+  background: #e9ecff;
+  cursor: pointer;
+}
+
+.french-course .conversation-options {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.french-course .conversation-option {
+  padding: 15px;
+  border: 1px solid #e0e3f5;
+  border-radius: 12px;
+  background: white;
+  color: #535d91;
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  direction: ltr;
+}
+
+.french-course .conversation-option.selected {
+  border-color: #7183cf;
+  background: #e9edff;
+}
+
+.french-course .conversation-success {
+  padding: 20px;
+  border-radius: 15px;
+  background: #eaf7ef;
+  color: #347c57;
+}
+
+.french-course .conversation-success p {
+  font-size: 13px;
+}
+
+.french-course .result-screen {
+  padding: 55px 25px;
+}
+
+.french-course .result-trophy {
+  font-size: 75px;
+}
+
+.french-course .result-screen > p {
+  color: #8589a4;
+  line-height: 1.9;
+}
+
+.french-course .result-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.french-course .result-stats div {
+  min-width: 135px;
+  padding: 18px;
+  border: 1px solid #e4e6f4;
+  border-radius: 15px;
+  background: #f8f8ff;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.french-course .result-stats strong {
+  color: #596fbd;
+  font-size: 25px;
+}
+
+.french-course .result-stats span {
+  color: #8589a4;
+  font-size: 12px;
+}
+
+.french-course .back-home-link {
+  display: block;
+  margin-top: 20px;
+  color: #6878bd;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.french-course .course-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 25px 5px;
+  color: #969ab1;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .french-course .course-header {
+    padding: 12px 5%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .french-course .course-header-center {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .french-course .course-container {
+    width: 92%;
+    margin-top: 22px;
+  }
+
+  .french-course .course-top-info {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .french-course .level-card {
+    width: 100%;
+  }
+
+  .french-course .world-scenery {
+    min-height: 280px;
+  }
+
+  .french-course .paris-tower {
+    font-size: 100px;
+    bottom: 90px;
+  }
+
+  .french-course .paris-buildings {
+    font-size: 42px;
+  }
+
+  .french-course .world-character {
+    right: 8%;
+    bottom: 35px;
+  }
+
+  .french-course .fox-character {
+    width: 55px;
+    height: 55px;
+    font-size: 33px;
+  }
+
+  .french-course .character-speech {
+    font-size: 11px;
+  }
+
+  .french-course .world-intro {
+    padding: 23px 17px;
+  }
+
+  .french-course .world-intro h2 {
+    font-size: 22px;
+  }
+
+  .french-course .lesson-screen {
+    padding: 25px 16px;
+  }
+
+  .french-course .lesson-stage-list {
+    gap: 5px;
+  }
+
+  .french-course .lesson-stage small {
+    font-size: 9px;
+  }
+
+  .french-course .lesson-stage span {
+    width: 27px;
+    height: 27px;
+    font-size: 12px;
+  }
+
+  .french-course .ai-input-row {
+    flex-direction: column;
+  }
+
+  .french-course .ai-input-row button {
+    min-height: 45px;
+  }
+
+  .french-course .course-footer {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .french-course .course-xp {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .french-course .course-brand {
+    font-size: 17px;
+  }
+
+  .french-course .vocabulary-card {
+    padding: 22px 13px;
+  }
+
+  .french-course .vocabulary-card h3 {
+    font-size: 32px;
+  }
+
+  .french-course .result-stats div {
+    min-width: 110px;
+  }
+}
+
+/* French course - Full screen layout fix */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+.french-course {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0 0 50px;
+  overflow-x: hidden;
+}
+
+.french-course .course-container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 35px 4%;
+}
+
+.french-course .course-header {
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .french-course .course-container {
+    padding: 22px 4%;
+  }
+}
+/* BAYYAN French Course — full-screen responsive theme */
+:root { color-scheme: light; }
+.french-course, .french-course * { box-sizing: border-box; }
+.french-course {
+  --fr-primary: #5268bd; --fr-secondary: #8a78d6; --fr-ink: #292c49;
+  --fr-muted: #777c99; --fr-line: #e5e8f6; --fr-soft: #f4f6ff;
+  width: 100%; min-height: 100vh; margin: 0; padding: 0 0 36px;
+  overflow-x: clip; background: var(--fr-soft); color: var(--fr-ink);
+  direction: rtl; font-family: inherit;
+}
+.french-course button, .french-course input { font: inherit; }
+.french-course button { cursor: pointer; }
+.french-course button:disabled { cursor: not-allowed; opacity: .55; }
+.french-course .sp-topbar {
+  width: 100%; min-height: 72px; padding: 12px clamp(16px, 4vw, 64px);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: #fff; border-bottom: 1px solid var(--fr-line); position: relative; z-index: 5;
+}
+.french-course .sp-brand { display:flex; align-items:center; gap:10px; color:var(--fr-primary); font-size:21px; font-weight:950; text-decoration:none; direction:ltr; }
+.french-course .sp-brand-mark { width:40px; height:40px; display:grid; place-items:center; border-radius:13px; color:#fff; background:linear-gradient(135deg,var(--fr-primary),var(--fr-secondary)); }
+.french-course .sp-flag { font-size:24px; }
+.french-course .sp-top-stats { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.french-course .sp-top-stat, .french-course .sp-lesson-xp { padding:9px 14px; border-radius:30px; background:#fff4d9; color:#986817; font-weight:850; }
+.french-course .sp-layout { width:100%; max-width:none; margin:0; padding:24px clamp(14px, 3vw, 48px); display:grid; grid-template-columns:250px minmax(0,1fr); gap:24px; align-items:start; }
+.french-course .sp-sidebar { position:sticky; top:18px; display:flex; flex-direction:column; gap:9px; padding:17px; border:1px solid var(--fr-line); border-radius:20px; background:#fff; box-shadow:0 8px 25px #53639b0c; }
+.french-course .sp-sidebar-heading { padding:8px 10px 12px; color:#9297b0; font-size:11px; font-weight:900; }
+.french-course .sp-nav-item { width:100%; display:flex; align-items:center; gap:10px; padding:12px 13px; border:0; border-radius:12px; background:transparent; color:#626987; text-align:right; font-weight:800; }
+.french-course .sp-nav-item:hover, .french-course .sp-nav-item.active { background:#eef0ff; color:var(--fr-primary); }
+.french-course .sp-sidebar-divider { height:1px; margin:7px 0; background:var(--fr-line); }
+.french-course .sp-main, .french-course .sp-learning-column { min-width:0; width:100%; }
+.french-course .sp-content-section { display:flex; flex-direction:column; gap:20px; }
+.french-course .sp-welcome-banner, .french-course .sp-welcome-art, .french-course .sp-panel-card,
+.french-course .sp-units-card, .french-course .sp-activity-section, .french-course .sp-placement-card,
+.french-course .sp-profile-panel, .french-course .sp-tasks-card, .french-course .sp-store-page,
+.french-course .sp-quiz-card, .french-course .sp-chat-card, .french-course .sp-builder-card,
+.french-course .sp-listen-card, .french-course .sp-result-section {
+  border:1px solid var(--fr-line); border-radius:20px; background:#fff; box-shadow:0 8px 28px #53639b0a;
+}
+.french-course .sp-welcome-banner { padding:clamp(20px,3vw,34px); display:flex; justify-content:space-between; align-items:center; gap:20px; background:linear-gradient(115deg,#fff 0%,#f0efff 100%); }
+.french-course .sp-welcome-copy { min-width:0; }
+.french-course .sp-kicker, .french-course .sp-course-label { color:#7884c2; font-size:11px; font-weight:950; letter-spacing:1px; }
+.french-course .sp-welcome-copy h1, .french-course .sp-panel-title { margin:8px 0; color:#343d70; font-size:clamp(23px,3vw,34px); }
+.french-course .sp-welcome-copy p, .french-course .sp-ai-copy p { color:var(--fr-muted); line-height:1.9; }
+.french-course .sp-welcome-art { min-width:150px; min-height:130px; display:grid; place-items:center; background:linear-gradient(145deg,#dce9ff,#f0eaff); font-size:64px; }
+.french-course .sp-fox, .french-course .sp-mascot-small { font-size:42px; }
+.french-course .sp-button { min-height:43px; padding:10px 17px; border:1px solid transparent; border-radius:12px; font-weight:850; transition:.18s ease; }
+.french-course .sp-button-primary { color:#fff; background:linear-gradient(135deg,var(--fr-primary),var(--fr-secondary)); box-shadow:0 6px 15px #5268bd30; }
+.french-course .sp-button-primary:hover { transform:translateY(-2px); }
+.french-course .sp-button-ghost { color:var(--fr-primary); border-color:#dfe3f7; background:#fff; }
+.french-course .sp-wide-button { width:100%; }
+.french-course .sp-action-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.french-course .sp-progress-card, .french-course .sp-streak-card, .french-course .sp-daily-card { padding:18px; border:1px solid var(--fr-line); border-radius:17px; background:#fff; }
+.french-course .sp-progress-track, .french-course .sp-mini-progress, .french-course .sp-path-progress, .french-course .sp-placement-progress-track { height:9px; overflow:hidden; border-radius:30px; background:#e9ebf7; }
+.french-course .sp-progress-track span, .french-course .sp-mini-progress span, .french-course .sp-path-progress span, .french-course .sp-placement-progress-track span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--fr-primary),#a38be0); }
+.french-course .sp-units-card { padding:clamp(16px,2.5vw,28px); }
+.french-course .sp-section-title, .french-course .sp-path-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 18px; color:#3b4479; font-size:20px; font-weight:900; }
+.french-course .sp-units-list { display:flex; flex-direction:column; gap:15px; }
+.french-course .sp-unit-block { padding:16px; border:1px solid #e8eaf6; border-radius:17px; background:#fcfcff; }
+.french-course .sp-unit-header { display:flex; align-items:center; gap:13px; }
+.french-course .sp-unit-icon { width:45px; height:45px; flex:0 0 45px; display:grid; place-items:center; border-radius:14px; background:#edf0ff; font-size:23px; }
+.french-course .sp-unit-heading-copy { flex:1; min-width:0; }
+.french-course .sp-unit-heading-copy h3 { margin:0 0 5px; color:#424b80; font-size:16px; }
+.french-course .sp-unit-heading-copy p, .french-course .sp-unit-lock-note { margin:0; color:#8a8eaa; font-size:12px; line-height:1.7; }
+.french-course .sp-unit-count, .french-course .sp-unit-pill { color:#7982b8; font-size:11px; font-weight:850; }
+.french-course .sp-unit-progress { margin:13px 0; height:6px; border-radius:20px; background:#e9ebf7; overflow:hidden; }
+.french-course .sp-unit-progress span { display:block; height:100%; background:linear-gradient(90deg,#5c70c3,#9c83d8); }
+.french-course .sp-unit-lessons { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:13px; }
+.french-course .sp-unit-lesson { min-width:0; display:flex; align-items:center; gap:9px; padding:12px; border:1px solid #e2e5f5; border-radius:13px; background:#fff; color:#525b8b; text-align:right; }
+.french-course .sp-unit-lesson:hover:not(:disabled) { border-color:#9aa5dc; background:#f5f6ff; }
+.french-course .sp-unit-lesson:disabled { opacity:.5; }
+.french-course .sp-unit-lesson-node { width:34px; height:34px; flex:0 0 34px; display:grid; place-items:center; border-radius:50%; background:#edf0ff; color:var(--fr-primary); font-weight:900; }
+.french-course .sp-unit-lesson-info { min-width:0; display:flex; flex-direction:column; gap:4px; }
+.french-course .sp-unit-lesson-info strong { font-size:12px; }
+.french-course .sp-unit-lesson-info small { color:#9296ad; font-size:10px; }
+.french-course .sp-lesson-layout { display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:18px; }
+.french-course .sp-activity-section, .french-course .sp-panel-card { padding:clamp(18px,2.5vw,30px); }
+.french-course .sp-lesson-topline { display:flex; justify-content:space-between; gap:10px; color:#8b90aa; font-size:12px; }
+.french-course .sp-lesson-unit-label { color:#7b85c0; font-weight:900; }
+.french-course .sp-activity-section h2 { color:#394276; }
+.french-course .sp-word-card { width:min(540px,100%); margin:22px auto; padding:28px; border:1px solid #e1e4fa; border-radius:20px; background:linear-gradient(145deg,#f8f8ff,#edf0ff); text-align:center; }
+.french-course .sp-word-index { color:#9297b2; font-size:12px; }
+.french-course .sp-word-card h3 { margin:16px 0 8px; color:var(--fr-primary); font-size:38px; direction:ltr; }
+.french-course .sp-pronunciation { color:#8477c5; font-weight:800; }
+.french-course .sp-vocabulary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+.french-course .sp-sound-button { padding:10px 14px; border:0; border-radius:11px; background:#e7eaff; color:var(--fr-primary); font-weight:850; }
+.french-course .sp-quiz-card, .french-course .sp-builder-card, .french-course .sp-chat-card, .french-course .sp-listen-card { max-width:760px; margin:20px auto; padding:clamp(18px,3vw,28px); }
+.french-course .sp-options-grid, .french-course .sp-placement-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+.french-course .sp-option, .french-course .sp-placement-option { min-height:48px; padding:12px; border:1px solid #dfe3f5; border-radius:12px; background:#fff; color:#4e5887; font-weight:800; text-align:center; }
+.french-course .sp-option:hover, .french-course .sp-placement-option:hover { border-color:#8491d0; background:#f5f6ff; }
+.french-course .sp-feedback, .french-course .sp-ai-message { margin-top:15px; padding:14px; border-radius:12px; background:#f0f1ff; color:#5969aa; line-height:1.8; }
+.french-course .sp-selected-words, .french-course .sp-word-bank { min-height:75px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:9px; padding:15px; border:2px dashed #cbd1ef; border-radius:14px; background:#fafaff; }
+.french-course .sp-selected-words button, .french-course .sp-word-bank button { padding:10px 14px; border:1px solid #d9def7; border-radius:10px; background:#fff; color:var(--fr-primary); font-weight:850; }
+.french-course .sp-chat-header, .french-course .sp-chat-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.french-course .sp-chat-messages { display:flex; flex-direction:column; gap:12px; margin:16px 0; }
+.french-course .sp-chat-message { padding:14px; border-radius:14px; background:#f4f5ff; line-height:1.8; }
+.french-course .sp-chat-message p { direction:ltr; }
+.french-course .sp-placement { min-height:calc(100vh - 72px); display:grid; place-items:center; padding:24px; }
+.french-course .sp-placement-card { width:min(780px,100%); padding:clamp(20px,4vw,40px); }
+.french-course .sp-placement-header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.french-course .sp-placement-logo { color:var(--fr-primary); font-weight:950; }
+.french-course .sp-placement-level { display:inline-flex; padding:7px 12px; border-radius:30px; background:#eef0ff; color:var(--fr-primary); font-weight:900; }
+.french-course .sp-placement-content { margin-top:22px; }
+.french-course .sp-placement-content h1 { color:#394276; }
+.french-course .sp-placement-result { text-align:center; }
+.french-course .sp-placement-trophy { font-size:65px; }
+.french-course .sp-placement-stats, .french-course .sp-result-stats, .french-course .sp-profile-stats-grid, .french-course .sp-tasks-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin:20px 0; }
+.french-course .sp-placement-stat, .french-course .sp-profile-stat { padding:15px; border:1px solid var(--fr-line); border-radius:13px; background:#fafaff; text-align:center; }
+.french-course .sp-profile-page, .french-course .sp-tasks-page { display:flex; flex-direction:column; gap:18px; }
+.french-course .sp-profile-hero, .french-course .sp-tasks-hero, .french-course .sp-store-hero { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:24px; border-radius:20px; background:linear-gradient(120deg,#fff,#f0efff); border:1px solid var(--fr-line); }
+.french-course .sp-profile-avatar-wrap { position:relative; }
+.french-course .sp-profile-avatar { width:82px; height:82px; display:grid; place-items:center; border-radius:25px; background:#e9edff; font-size:42px; }
+.french-course .sp-profile-content-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.french-course .sp-achievements-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.french-course .sp-achievement { padding:15px; border:1px solid var(--fr-line); border-radius:14px; background:#fafaff; }
+.french-course .sp-achievement-icon { font-size:26px; }
+.french-course .sp-tasks-card { padding:20px; }
+.french-course .sp-daily-task { display:flex; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid #eff0f7; }
+.french-course .sp-task-icon { width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background:#eef0ff; }
+.french-course .sp-daily-bonus { margin-top:15px; padding:17px; border-radius:14px; background:#fff5dc; color:#916319; }
+.french-course .sp-store-page { padding:clamp(18px,3vw,30px); }
+.french-course .sp-store-wallet { padding:10px 15px; border-radius:30px; background:#fff4d9; color:#956415; font-weight:900; }
+.french-course .sp-store-categories { display:flex; flex-wrap:wrap; gap:9px; margin:18px 0; }
+.french-course .sp-store-categories button { padding:9px 14px; border:1px solid #e0e4f4; border-radius:30px; background:#fff; color:#68719b; }
+.french-course .sp-store-categories button.active { background:#e9edff; color:var(--fr-primary); border-color:#cbd2f4; }
+.french-course .sp-store-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; }
+.french-course .sp-store-item { overflow:hidden; border:1px solid var(--fr-line); border-radius:16px; background:#fff; }
+.french-course .sp-store-item-art { min-height:110px; display:grid; place-items:center; background:#f0f1ff; font-size:42px; }
+.french-course .sp-store-item-copy, .french-course .sp-store-item-footer { padding:13px; }
+.french-course .sp-store-item-footer { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.french-course .sp-leaderboard-list { display:flex; flex-direction:column; gap:10px; }
+.french-course .sp-leaderboard-student { display:flex; align-items:center; gap:12px; padding:12px; border:1px solid var(--fr-line); border-radius:13px; background:#fff; }
+.french-course .sp-leaderboard-rank { width:30px; text-align:center; font-weight:950; color:var(--fr-primary); }
+.french-course .sp-leaderboard-avatar { font-size:25px; }
+.french-course .sp-leaderboard-xp { margin-inline-start:auto; color:#9a6b1d; font-weight:900; }
+.french-course .sp-footer { padding:22px 4%; color:#9297ad; text-align:center; }
+.french-course .sp-mobile-menu { display:none; }
+.french-course .sp-loading-screen { min-height:70vh; display:grid; place-items:center; }
+.french-course .sp-loading-spinner { width:36px; height:36px; border:4px solid #e5e8fa; border-top-color:var(--fr-primary); border-radius:50%; animation:fr-spin .8s linear infinite; }
+@keyframes fr-spin { to { transform:rotate(360deg); } }
+.french-course.sp-theme-ocean { --fr-primary:#2585a5; --fr-secondary:#59b9c5; }
+.french-course.sp-theme-sunset { --fr-primary:#c46b79; --fr-secondary:#e4a45e; }
+.french-course.sp-theme-lavender { --fr-primary:#8067bd; --fr-secondary:#b18bd7; }
+.french-course .sp-footer, .french-course .sp-home-link { color:#858aa7; }
+@media (max-width: 1050px) {
+  .french-course .sp-layout { grid-template-columns:210px minmax(0,1fr); padding-inline:18px; }
+  .french-course .sp-lesson-layout { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width: 760px) {
+  .french-course .sp-topbar { min-height:64px; padding:10px 14px; flex-wrap:wrap; }
+  .french-course .sp-layout { display:block; padding:15px 12px; }
+  .french-course .sp-sidebar { display:none; position:fixed; top:65px; right:10px; left:10px; z-index:20; max-height:75vh; overflow:auto; box-shadow:0 15px 40px #20254a30; }
+  .french-course .sp-sidebar.open, .french-course .sp-sidebar.show { display:flex; }
+  .french-course .sp-mobile-menu { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border:1px solid var(--fr-line); border-radius:11px; background:#fff; color:var(--fr-primary); }
+  .french-course .sp-welcome-banner, .french-course .sp-profile-hero, .french-course .sp-tasks-hero, .french-course .sp-store-hero { align-items:flex-start; flex-direction:column; }
+  .french-course .sp-welcome-art { width:100%; min-height:100px; }
+  .french-course .sp-unit-lessons { grid-template-columns:1fr; }
+  .french-course .sp-profile-content-grid { grid-template-columns:1fr; }
+  .french-course .sp-options-grid, .french-course .sp-placement-options { grid-template-columns:1fr; }
+  .french-course .sp-placement { padding:12px; }
+  .french-course .sp-top-stat { padding:7px 10px; font-size:12px; }
+}
+/* BAYYAN French Course — full-screen responsive theme */
+:root { color-scheme: light; }
+.french-course, .french-course * { box-sizing: border-box; }
+.french-course {
+  --fr-primary: #5268bd; --fr-secondary: #8293e6; --fr-ink: #292c49;
+  --fr-muted: #747b98; --fr-line: #e3e9f8; --fr-soft: #f4f7ff;
+  width: 100%; min-height: 100vh; margin: 0; padding: 0 0 36px;
+  overflow-x: clip; background: var(--fr-soft); color: var(--fr-ink);
+  direction: rtl; font-family: inherit;
+}
+.french-course button, .french-course input { font: inherit; }
+.french-course button { cursor: pointer; }
+.french-course button:disabled { cursor: not-allowed; opacity: .55; }
+.french-course .sp-topbar {
+  width: 100%; min-height: 72px; padding: 12px clamp(16px, 4vw, 64px);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: #fff; border-bottom: 1px solid var(--fr-line); position: relative; z-index: 5;
+}
+.french-course .sp-brand { display:flex; align-items:center; gap:10px; color:var(--fr-primary); font-size:21px; font-weight:950; text-decoration:none; direction:ltr; }
+.french-course .sp-brand-mark { width:40px; height:40px; display:grid; place-items:center; border-radius:13px; color:#fff; background:linear-gradient(135deg,var(--fr-primary),var(--fr-secondary)); }
+.french-course .sp-flag { font-size:24px; }
+.french-course .sp-top-stats { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.french-course .sp-top-stat, .french-course .sp-lesson-xp { padding:9px 14px; border-radius:30px; background:#fff4d9; color:#986817; font-weight:850; }
+.french-course .sp-layout { width:100%; max-width:none; margin:0; padding:24px clamp(14px, 3vw, 48px); display:grid; grid-template-columns:250px minmax(0,1fr); gap:24px; align-items:start; }
+.french-course .sp-sidebar { position:sticky; top:18px; display:flex; flex-direction:column; gap:9px; padding:17px; border:1px solid var(--fr-line); border-radius:20px; background:#fff; box-shadow:0 8px 25px #53639b0c; }
+.french-course .sp-sidebar-heading { padding:8px 10px 12px; color:#9297b0; font-size:11px; font-weight:900; }
+.french-course .sp-nav-item { width:100%; display:flex; align-items:center; gap:10px; padding:12px 13px; border:0; border-radius:12px; background:transparent; color:#626987; text-align:right; font-weight:800; }
+.french-course .sp-nav-item:hover, .french-course .sp-nav-item.active { background:#eef0ff; color:var(--fr-primary); }
+.french-course .sp-sidebar-divider { height:1px; margin:7px 0; background:var(--fr-line); }
+.french-course .sp-main, .french-course .sp-learning-column { min-width:0; width:100%; }
+.french-course .sp-content-section { display:flex; flex-direction:column; gap:20px; }
+.french-course .sp-welcome-banner, .french-course .sp-welcome-art, .french-course .sp-panel-card,
+.french-course .sp-units-card, .french-course .sp-activity-section, .french-course .sp-placement-card,
+.french-course .sp-profile-panel, .french-course .sp-tasks-card, .french-course .sp-store-page,
+.french-course .sp-quiz-card, .french-course .sp-chat-card, .french-course .sp-builder-card,
+.french-course .sp-listen-card, .french-course .sp-result-section {
+  border:1px solid var(--fr-line); border-radius:20px; background:#fff; box-shadow:0 8px 28px #53639b0a;
+}
+.french-course .sp-welcome-banner { padding:clamp(20px,3vw,34px); display:flex; justify-content:space-between; align-items:center; gap:20px; background:linear-gradient(115deg,#ffffff 0%,#edf2ff 100%); }
+.french-course .sp-welcome-copy { min-width:0; }
+.french-course .sp-kicker, .french-course .sp-course-label { color:#7884c2; font-size:11px; font-weight:950; letter-spacing:1px; }
+.french-course .sp-welcome-copy h1, .french-course .sp-panel-title { margin:8px 0; color:#343d70; font-size:clamp(23px,3vw,34px); }
+.french-course .sp-welcome-copy p, .french-course .sp-ai-copy p { color:var(--fr-muted); line-height:1.9; }
+.french-course .sp-welcome-art { min-width:150px; min-height:130px; display:grid; place-items:center; background:linear-gradient(145deg,#dceaff,#e9eaff); font-size:64px; }
+.french-course .sp-fox, .french-course .sp-mascot-small { font-size:42px; }
+.french-course .sp-button { min-height:43px; padding:10px 17px; border:1px solid transparent; border-radius:12px; font-weight:850; transition:.18s ease; }
+.french-course .sp-button-primary { color:#fff; background:linear-gradient(135deg,var(--fr-primary),var(--fr-secondary)); box-shadow:0 6px 15px #5268bd30; }
+.french-course .sp-button-primary:hover { transform:translateY(-2px); }
+.french-course .sp-button-ghost { color:var(--fr-primary); border-color:#dfe3f7; background:#fff; }
+.french-course .sp-wide-button { width:100%; }
+.french-course .sp-action-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.french-course .sp-progress-card, .french-course .sp-streak-card, .french-course .sp-daily-card { padding:18px; border:1px solid var(--fr-line); border-radius:17px; background:#fff; }
+.french-course .sp-progress-track, .french-course .sp-mini-progress, .french-course .sp-path-progress, .french-course .sp-placement-progress-track { height:9px; overflow:hidden; border-radius:30px; background:#e9ebf7; }
+.french-course .sp-progress-track span, .french-course .sp-mini-progress span, .french-course .sp-path-progress span, .french-course .sp-placement-progress-track span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--fr-primary),#8293e6); }
+.french-course .sp-units-card { padding:clamp(16px,2.5vw,28px); }
+.french-course .sp-section-title, .french-course .sp-path-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 18px; color:#3b4479; font-size:20px; font-weight:900; }
+.french-course .sp-units-list { display:flex; flex-direction:column; gap:15px; }
+.french-course .sp-unit-block { padding:16px; border:1px solid #e8eaf6; border-radius:17px; background:#fcfcff; }
+.french-course .sp-unit-header { display:flex; align-items:center; gap:13px; }
+.french-course .sp-unit-icon { width:45px; height:45px; flex:0 0 45px; display:grid; place-items:center; border-radius:14px; background:#edf0ff; font-size:23px; }
+.french-course .sp-unit-heading-copy { flex:1; min-width:0; }
+.french-course .sp-unit-heading-copy h3 { margin:0 0 5px; color:#424b80; font-size:16px; }
+.french-course .sp-unit-heading-copy p, .french-course .sp-unit-lock-note { margin:0; color:#8a8eaa; font-size:12px; line-height:1.7; }
+.french-course .sp-unit-count, .french-course .sp-unit-pill { color:#7982b8; font-size:11px; font-weight:850; }
+.french-course .sp-unit-progress { margin:13px 0; height:6px; border-radius:20px; background:#e9ebf7; overflow:hidden; }
+.french-course .sp-unit-progress span { display:block; height:100%; background:linear-gradient(90deg,#5c70c3,#9c83d8); }
+.french-course .sp-unit-lessons { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:13px; }
+.french-course .sp-unit-lesson { min-width:0; display:flex; align-items:center; gap:9px; padding:12px; border:1px solid #e2e5f5; border-radius:13px; background:#fff; color:#525b8b; text-align:right; }
+.french-course .sp-unit-lesson:hover:not(:disabled) { border-color:#9aa5dc; background:#f5f6ff; }
+.french-course .sp-unit-lesson:disabled { opacity:.5; }
+.french-course .sp-unit-lesson-node { width:34px; height:34px; flex:0 0 34px; display:grid; place-items:center; border-radius:50%; background:#edf0ff; color:var(--fr-primary); font-weight:900; }
+.french-course .sp-unit-lesson-info { min-width:0; display:flex; flex-direction:column; gap:4px; }
+.french-course .sp-unit-lesson-info strong { font-size:12px; }
+.french-course .sp-unit-lesson-info small { color:#9296ad; font-size:10px; }
+.french-course .sp-lesson-layout { display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:18px; }
+.french-course .sp-activity-section, .french-course .sp-panel-card { padding:clamp(18px,2.5vw,30px); }
+.french-course .sp-lesson-topline { display:flex; justify-content:space-between; gap:10px; color:#8b90aa; font-size:12px; }
+.french-course .sp-lesson-unit-label { color:#7b85c0; font-weight:900; }
+.french-course .sp-activity-section h2 { color:#394276; }
+.french-course .sp-word-card { width:min(540px,100%); margin:22px auto; padding:28px; border:1px solid #e1e4fa; border-radius:20px; background:linear-gradient(145deg,#f8f8ff,#edf0ff); text-align:center; }
+.french-course .sp-word-index { color:#9297b2; font-size:12px; }
+.french-course .sp-word-card h3 { margin:16px 0 8px; color:var(--fr-primary); font-size:38px; direction:ltr; }
+.french-course .sp-pronunciation { color:#8477c5; font-weight:800; }
+.french-course .sp-vocabulary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+.french-course .sp-sound-button { padding:10px 14px; border:0; border-radius:11px; background:#e7eaff; color:var(--fr-primary); font-weight:850; }
+.french-course .sp-quiz-card, .french-course .sp-builder-card, .french-course .sp-chat-card, .french-course .sp-listen-card { max-width:760px; margin:20px auto; padding:clamp(18px,3vw,28px); }
+.french-course .sp-options-grid, .french-course .sp-placement-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+.french-course .sp-option, .french-course .sp-placement-option { min-height:48px; padding:12px; border:1px solid #dfe3f5; border-radius:12px; background:#fff; color:#4e5887; font-weight:800; text-align:center; }
+.french-course .sp-option:hover, .french-course .sp-placement-option:hover { border-color:#8491d0; background:#f5f6ff; }
+.french-course .sp-feedback, .french-course .sp-ai-message { margin-top:15px; padding:14px; border-radius:12px; background:#f0f1ff; color:#5969aa; line-height:1.8; }
+.french-course .sp-selected-words, .french-course .sp-word-bank { min-height:75px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:9px; padding:15px; border:2px dashed #cbd1ef; border-radius:14px; background:#fafaff; }
+.french-course .sp-selected-words button, .french-course .sp-word-bank button { padding:10px 14px; border:1px solid #d9def7; border-radius:10px; background:#fff; color:var(--fr-primary); font-weight:850; }
+.french-course .sp-chat-header, .french-course .sp-chat-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.french-course .sp-chat-messages { display:flex; flex-direction:column; gap:12px; margin:16px 0; }
+.french-course .sp-chat-message { padding:14px; border-radius:14px; background:#f4f5ff; line-height:1.8; }
+.french-course .sp-chat-message p { direction:ltr; }
+.french-course .sp-placement { min-height:calc(100vh - 72px); display:grid; place-items:center; padding:24px; }
+.french-course .sp-placement-card { width:min(780px,100%); padding:clamp(20px,4vw,40px); }
+.french-course .sp-placement-header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.french-course .sp-placement-logo { color:var(--fr-primary); font-weight:950; }
+.french-course .sp-placement-level { display:inline-flex; padding:7px 12px; border-radius:30px; background:#eef0ff; color:var(--fr-primary); font-weight:900; }
+.french-course .sp-placement-content { margin-top:22px; }
+.french-course .sp-placement-content h1 { color:#394276; }
+.french-course .sp-placement-result { text-align:center; }
+.french-course .sp-placement-trophy { font-size:65px; }
+.french-course .sp-placement-stats, .french-course .sp-result-stats, .french-course .sp-profile-stats-grid, .french-course .sp-tasks-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin:20px 0; }
+.french-course .sp-placement-stat, .french-course .sp-profile-stat { padding:15px; border:1px solid var(--fr-line); border-radius:13px; background:#fafaff; text-align:center; }
+.french-course .sp-profile-page, .french-course .sp-tasks-page { display:flex; flex-direction:column; gap:18px; }
+.french-course .sp-profile-hero, .french-course .sp-tasks-hero, .french-course .sp-store-hero { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:24px; border-radius:20px; background:linear-gradient(120deg,#ffffff,#edf2ff); border:1px solid var(--fr-line); }
+.french-course .sp-profile-avatar-wrap { position:relative; }
+.french-course .sp-profile-avatar { width:82px; height:82px; display:grid; place-items:center; border-radius:25px; background:#e9edff; font-size:42px; }
+.french-course .sp-profile-content-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.french-course .sp-achievements-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.french-course .sp-achievement { padding:15px; border:1px solid var(--fr-line); border-radius:14px; background:#fafaff; }
+.french-course .sp-achievement-icon { font-size:26px; }
+.french-course .sp-tasks-card { padding:20px; }
+.french-course .sp-daily-task { display:flex; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid #eff0f7; }
+.french-course .sp-task-icon { width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background:#eef0ff; }
+.french-course .sp-daily-bonus { margin-top:15px; padding:17px; border-radius:14px; background:#fff5dc; color:#916319; }
+.french-course .sp-store-page { padding:clamp(18px,3vw,30px); }
+.french-course .sp-store-wallet { padding:10px 15px; border-radius:30px; background:#fff4d9; color:#956415; font-weight:900; }
+.french-course .sp-store-categories { display:flex; flex-wrap:wrap; gap:9px; margin:18px 0; }
+.french-course .sp-store-categories button { padding:9px 14px; border:1px solid #e0e4f4; border-radius:30px; background:#fff; color:#68719b; }
+.french-course .sp-store-categories button.active { background:#e9edff; color:var(--fr-primary); border-color:#cbd2f4; }
+.french-course .sp-store-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; }
+.french-course .sp-store-item { overflow:hidden; border:1px solid var(--fr-line); border-radius:16px; background:#fff; }
+.french-course .sp-store-item-art { min-height:110px; display:grid; place-items:center; background:#f0f1ff; font-size:42px; }
+.french-course .sp-store-item-copy, .french-course .sp-store-item-footer { padding:13px; }
+.french-course .sp-store-item-footer { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.french-course .sp-leaderboard-list { display:flex; flex-direction:column; gap:10px; }
+.french-course .sp-leaderboard-student { display:flex; align-items:center; gap:12px; padding:12px; border:1px solid var(--fr-line); border-radius:13px; background:#fff; }
+.french-course .sp-leaderboard-rank { width:30px; text-align:center; font-weight:950; color:var(--fr-primary); }
+.french-course .sp-leaderboard-avatar { font-size:25px; }
+.french-course .sp-leaderboard-xp { margin-inline-start:auto; color:#9a6b1d; font-weight:900; }
+.french-course .sp-footer { padding:22px 4%; color:#9297ad; text-align:center; }
+.french-course .sp-mobile-menu { display:none; }
+.french-course .sp-loading-screen { min-height:70vh; display:grid; place-items:center; }
+.french-course .sp-loading-spinner { width:36px; height:36px; border:4px solid #e5e8fa; border-top-color:var(--fr-primary); border-radius:50%; animation:fr-spin .8s linear infinite; }
+@keyframes fr-spin { to { transform:rotate(360deg); } }
+.french-course.sp-theme-ocean { --fr-primary:#2585a5; --fr-secondary:#59b9c5; }
+.french-course.sp-theme-sunset { --fr-primary:#c46b79; --fr-secondary:#e4a45e; }
+.french-course.sp-theme-lavender { --fr-primary:#8067bd; --fr-secondary:#b18bd7; }
+.french-course .sp-footer, .french-course .sp-home-link { color:#858aa7; }
+@media (max-width: 1050px) {
+  .french-course .sp-layout { grid-template-columns:210px minmax(0,1fr); padding-inline:18px; }
+  .french-course .sp-lesson-layout { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width: 760px) {
+  .french-course .sp-topbar { min-height:64px; padding:10px 14px; flex-wrap:wrap; }
+  .french-course .sp-layout { display:block; padding:15px 12px; }
+  .french-course .sp-sidebar { display:none; position:fixed; top:65px; right:10px; left:10px; z-index:20; max-height:75vh; overflow:auto; box-shadow:0 15px 40px #20254a30; }
+  .french-course .sp-sidebar.open, .french-course .sp-sidebar.show { display:flex; }
+  .french-course .sp-mobile-menu { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border:1px solid var(--fr-line); border-radius:11px; background:#fff; color:var(--fr-primary); }
+  .french-course .sp-welcome-banner, .french-course .sp-profile-hero, .french-course .sp-tasks-hero, .french-course .sp-store-hero { align-items:flex-start; flex-direction:column; }
+  .french-course .sp-welcome-art { width:100%; min-height:100px; }
+  .french-course .sp-unit-lessons { grid-template-columns:1fr; }
+  .french-course .sp-profile-content-grid { grid-template-columns:1fr; }
+  .french-course .sp-options-grid, .french-course .sp-placement-options { grid-template-columns:1fr; }
+  .french-course .sp-placement { padding:12px; }
+  .french-course .sp-top-stat { padding:7px 10px; font-size:12px; }
+}

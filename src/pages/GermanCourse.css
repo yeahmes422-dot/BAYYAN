@@ -1,0 +1,33 @@
+/* BAYYAN German course — charcoal / gold palette */
+.german-course {
+  --sp-green: #b58a35;
+  --sp-primary: #b58a35;
+  --sp-accent: #e4c477;
+  --sp-soft: #f5f0e5;
+  --sp-border: #e2d5b7;
+  --sp-text: #292722;
+  --sp-muted: #777064;
+}
+.german-course .sp-topbar { border-bottom-color: #e2d5b7; }
+.german-course .sp-brand-mark { background: linear-gradient(135deg,#292722,#b58a35); }
+.german-course .sp-nav-item.active { color: #8b6724; background: #f5eddb; }
+.german-course .sp-button-primary { background: linear-gradient(120deg,#8f6b2b,#c6a354); box-shadow: 0 8px 20px rgba(143,107,43,.2); }
+.german-course .sp-button-primary:hover { filter: brightness(1.05); }
+.german-course .sp-kicker { color: #98732e; }
+.german-course .sp-progress-fill,
+.german-course .sp-lesson-progress-fill { background: linear-gradient(90deg,#98732e,#e4c477); }
+.german-course .sp-unit-card.active,
+.german-course .sp-lesson-card.active { border-color: #c6a354; }
+.german-course .sp-course-label { color: #8b6724; }
+.german-course .sp-top-stat.xp { color: #98732e; }
+.german-course .sp-puzzles-hero,
+.german-course .sp-tasks-hero { background: linear-gradient(120deg,#f5f0e5,#eee3ca 60%,#f8f4eb); }
+.german-course .sp-profile-hero { background: linear-gradient(120deg,#f5f0e5,#eee3ca 58%,#f8f4eb); }
+.german-course .sp-store-hero { background: linear-gradient(120deg,#f5f0e5,#eee3ca); }
+.german-course .sp-button-ghost { border-color: #d8c69c; color: #8b6724; }
+.german-course .sp-answer-option.selected { border-color: #b58a35; background: #faf5e8; }
+.german-course .sp-daily-task.completed { border-color: #d6bd83; }
+.german-course .sp-theme-ocean { background: #eaf6fb !important; }
+@media (prefers-color-scheme: dark) {
+  .german-course { --sp-text: #f0eadc; --sp-muted: #b9b09e; --sp-soft: #25231e; --sp-border: #514735; }
+}

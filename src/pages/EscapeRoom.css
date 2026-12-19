@@ -1,0 +1,863 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+.escape-page {
+  --escape-bg: #080d1b;
+  --escape-panel: #111a2e;
+  --escape-panel-light: #17233b;
+  --escape-text: #f5f7ff;
+  --escape-muted: #9ba9c4;
+  --escape-primary: #8b7cff;
+  --escape-cyan: #49d9e8;
+  min-height: 100vh;
+  padding: 0 6%;
+  overflow: hidden;
+  position: relative;
+  color: var(--escape-text);
+  background:
+    radial-gradient(ellipse at 10% 10%, #18204a 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 40%, #102c3c 0%, transparent 35%),
+    var(--escape-bg);
+  font-family: Inter, Cairo, sans-serif;
+}
+
+.escape-page * {
+  box-sizing: border-box;
+}
+
+.escape-background {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .15;
+  pointer-events: none;
+}
+
+.escape-bg-one {
+  width: 300px;
+  height: 300px;
+  background: #7659ff;
+  top: 20%;
+  left: -180px;
+}
+
+.escape-bg-two {
+  width: 350px;
+  height: 350px;
+  background: #1bc8d5;
+  right: -200px;
+  bottom: 10%;
+}
+
+.escape-header,
+.escape-brand,
+.escape-xp,
+.escape-hero,
+.escape-hero-stats,
+.escape-section-heading,
+.escape-card-bottom,
+.escape-level-top,
+.escape-progress-card,
+.escape-game-top,
+.escape-question-top,
+.escape-game-actions,
+.escape-reward,
+.escape-footer,
+.escape-mission {
+  display: flex;
+  align-items: center;
+}
+
+.escape-header {
+  min-height: 88px;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #ffffff12;
+  position: relative;
+  z-index: 2;
+}
+
+.escape-brand {
+  gap: 12px;
+}
+
+.escape-brand-icon {
+  font-size: 34px;
+}
+
+.escape-brand h1 {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.escape-brand h1 span,
+.escape-footer strong span {
+  color: var(--escape-cyan);
+}
+
+.escape-brand p {
+  margin: 3px 0 0;
+  color: var(--escape-muted);
+  font-size: 11px;
+}
+
+.escape-xp {
+  gap: 7px;
+  padding: 10px 16px;
+  border: 1px solid #f5c84c55;
+  background: #f5c84c12;
+  border-radius: 30px;
+}
+
+.escape-xp strong {
+  color: #ffd76c;
+}
+
+.escape-xp small {
+  color: var(--escape-muted);
+}
+
+.escape-back {
+  border: 1px solid #ffffff20;
+  background: #ffffff08;
+  color: var(--escape-text);
+  border-radius: 12px;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.escape-back:hover {
+  background: #ffffff16;
+  border-color: var(--escape-primary);
+}
+
+.escape-hero {
+  min-height: 350px;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 45px 4%;
+  position: relative;
+  z-index: 1;
+}
+
+.escape-hero-content {
+  max-width: 570px;
+}
+
+.escape-eyebrow {
+  display: inline-block;
+  color: var(--escape-cyan);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.escape-hero h2 {
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1.08;
+  margin: 16px 0;
+  font-weight: 900;
+}
+
+.escape-hero h2 span {
+  color: var(--escape-primary);
+  text-shadow: 0 0 30px #8b7cff66;
+}
+
+.escape-hero-content > p {
+  color: var(--escape-muted);
+  line-height: 1.8;
+  max-width: 480px;
+  font-size: 14px;
+}
+
+.escape-hero-stats {
+  gap: 35px;
+  margin-top: 30px;
+}
+
+.escape-hero-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.escape-hero-stats strong {
+  font-size: 23px;
+  color: white;
+}
+
+.escape-hero-stats span {
+  color: var(--escape-muted);
+  font-size: 11px;
+}
+
+.escape-hero-art {
+  width: 280px;
+  height: 260px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.escape-orbit {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border: 1px solid #8b7cff55;
+  border-radius: 50%;
+}
+
+.orbit-two {
+  width: 180px;
+  height: 180px;
+  border-color: #49d9e855;
+  border-style: dashed;
+}
+
+.escape-big-lock {
+  font-size: 100px;
+  filter: drop-shadow(0 0 30px #8b7cff88);
+  animation: lock-float 3s ease-in-out infinite;
+}
+
+.floating-key,
+.floating-star,
+.floating-diamond {
+  position: absolute;
+  font-size: 28px;
+}
+
+.floating-key {
+  right: 15px;
+  top: 35px;
+  animation: lock-float 4s ease-in-out infinite;
+}
+
+.floating-star {
+  left: 5px;
+  top: 65px;
+  color: #f7d46b;
+}
+
+.floating-diamond {
+  bottom: 25px;
+  right: 30px;
+  color: var(--escape-cyan);
+  font-size: 18px;
+}
+
+@keyframes lock-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.escape-language-section,
+.escape-level-section,
+.escape-game-section {
+  position: relative;
+  z-index: 1;
+  padding: 35px 0 65px;
+}
+
+.escape-section-heading {
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.escape-section-heading h2 {
+  font-size: 29px;
+  margin: 8px 0;
+  font-weight: 800;
+}
+
+.escape-section-heading p {
+  margin: 0;
+  color: var(--escape-muted);
+  font-size: 13px;
+}
+
+.escape-language-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.escape-language-card {
+  min-height: 190px;
+  border: 1px solid #ffffff18;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #18233b, #10182a);
+  color: white;
+  padding: 22px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: .25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.escape-language-card::before {
+  content: '';
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: var(--language-color);
+  filter: blur(75px);
+  opacity: .15;
+  right: -45px;
+  top: -45px;
+}
+
+.escape-language-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--language-color);
+  box-shadow: 0 15px 40px #0004;
+}
+
+.escape-language-flag {
+  font-size: 36px;
+  margin-bottom: 18px;
+}
+
+.escape-language-card > strong {
+  font-size: 17px;
+}
+
+.escape-card-bottom {
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--escape-muted);
+  font-size: 10px;
+}
+
+.escape-card-bottom span:last-child {
+  color: var(--language-color);
+  font-size: 18px;
+}
+
+.escape-level-top,
+.escape-game-top {
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.escape-selected-language,
+.escape-stage-label {
+  background: #ffffff0d;
+  border: 1px solid #ffffff18;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+}
+
+.escape-progress-card {
+  gap: 25px;
+  padding: 20px;
+  background: var(--escape-panel);
+  border: 1px solid #ffffff12;
+  border-radius: 16px;
+  margin-bottom: 22px;
+}
+
+.escape-progress-card > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 100px;
+}
+
+.escape-progress-card strong {
+  font-size: 20px;
+}
+
+.escape-progress-card span {
+  color: var(--escape-muted);
+  font-size: 10px;
+}
+
+.escape-progress-track,
+.escape-question-progress {
+  height: 8px;
+  background: #ffffff13;
+  border-radius: 20px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.escape-progress-track div,
+.escape-question-progress div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--escape-primary), var(--escape-cyan));
+  border-radius: inherit;
+  transition: width .4s;
+}
+
+.escape-rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.escape-room-card {
+  position: relative;
+  min-height: 200px;
+  padding: 22px;
+  text-align: left;
+  color: var(--escape-text);
+  background: linear-gradient(145deg, #18233b, #111a2c);
+  border: 1px solid #ffffff18;
+  border-radius: 18px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: .2s;
+}
+
+.escape-room-card:not(:disabled):hover {
+  transform: translateY(-5px);
+  border-color: var(--escape-primary);
+}
+
+.escape-room-number {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+  color: var(--escape-muted);
+  font-size: 12px;
+}
+
+.escape-room-icon {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.escape-room-card strong {
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.escape-room-card small {
+  color: var(--escape-muted);
+}
+
+.escape-room-arrow {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  color: var(--escape-cyan);
+  font-size: 20px;
+}
+
+.escape-room-card.is-completed {
+  border-color: #20c99766;
+  background: linear-gradient(145deg, #14332f, #111a2c);
+}
+
+.escape-room-card.is-locked {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+.escape-reset {
+  margin-top: 25px;
+  padding: 10px 15px;
+  color: #ff8d9b;
+  border: 1px solid #ff8d9b44;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.escape-game-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.5fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.escape-story-card,
+.escape-question-card {
+  background: linear-gradient(145deg, #17233b, #101829);
+  border: 1px solid #ffffff15;
+  border-radius: 22px;
+  padding: 27px;
+}
+
+.escape-story-icon {
+  display: block;
+  font-size: 45px;
+  margin-bottom: 25px;
+}
+
+.escape-story-card h3 {
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+.escape-story-card > p {
+  color: var(--escape-muted);
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.escape-mission {
+  gap: 12px;
+  margin-top: 30px;
+  padding: 15px;
+  background: #8b7cff15;
+  border-radius: 13px;
+}
+
+.escape-mission > span {
+  font-size: 25px;
+}
+
+.escape-mission div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.escape-mission strong {
+  font-size: 12px;
+}
+
+.escape-mission small {
+  color: var(--escape-muted);
+  line-height: 1.5;
+  font-size: 10px;
+}
+
+.escape-hint-box {
+  margin-top: 25px;
+  border-top: 1px solid #ffffff18;
+  padding-top: 18px;
+}
+
+.escape-hint-box button {
+  border: none;
+  background: transparent;
+  color: #f6d779;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.escape-hint-box p {
+  color: var(--escape-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  padding: 10px;
+  background: #f6d77910;
+  border-radius: 10px;
+}
+
+.escape-question-top {
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.escape-question-top > span {
+  color: var(--escape-cyan);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.escape-timer {
+  padding: 8px 12px;
+  background: #ffffff0d;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-danger {
+  color: #ff7587;
+  background: #ff758722;
+  animation: timer-pulse .7s infinite alternate;
+}
+
+@keyframes timer-pulse {
+  to { opacity: .55; }
+}
+
+.escape-question-progress {
+  height: 5px;
+  margin-bottom: 30px;
+}
+
+.escape-question-card h2 {
+  font-size: 22px;
+  line-height: 1.5;
+  margin: 12px 0 23px;
+}
+
+.escape-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.escape-option {
+  min-height: 65px;
+  border: 1px solid #ffffff1c;
+  background: #ffffff06;
+  color: var(--escape-text);
+  border-radius: 13px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: .2s;
+}
+
+.escape-option:hover:not(:disabled),
+.escape-option.selected {
+  border-color: var(--escape-primary);
+  background: #8b7cff17;
+}
+
+.escape-option-letter {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  background: #ffffff12;
+  border-radius: 8px;
+  font-weight: 800;
+  color: var(--escape-muted);
+}
+
+.escape-option.correct {
+  border-color: #20c997;
+  background: #20c99715;
+}
+
+.escape-option.incorrect {
+  border-color: #ff687b;
+  background: #ff687b15;
+}
+
+.escape-option-check {
+  margin-left: auto;
+  color: #20c997;
+}
+
+.escape-feedback {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.escape-feedback p {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.feedback-success {
+  background: #20c99717;
+  border: 1px solid #20c99755;
+  color: #72e5be;
+}
+
+.feedback-error {
+  background: #ff687b15;
+  border: 1px solid #ff687b55;
+  color: #ff9aa7;
+}
+
+.escape-game-actions {
+  margin-top: 22px;
+  justify-content: flex-end;
+}
+
+.escape-submit {
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 24px;
+  color: white;
+  font-weight: 800;
+  background: linear-gradient(110deg, #7865ff, #4c9de9);
+  cursor: pointer;
+  transition: .2s;
+}
+
+.escape-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px #7865ff44;
+}
+
+.escape-submit:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.escape-submit span {
+  margin-left: 15px;
+  font-size: 18px;
+}
+
+.retry-button {
+  background: linear-gradient(110deg, #d97757, #d94c78);
+}
+
+.escape-reward {
+  justify-content: flex-end;
+  gap: 9px;
+  color: var(--escape-muted);
+  font-size: 10px;
+  margin-top: 18px;
+}
+
+.escape-reward span:first-child {
+  color: #ffd76c;
+}
+
+.escape-complete-banner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #20c99714;
+  border: 1px solid #20c99755;
+  margin-bottom: 40px;
+}
+
+.escape-complete-banner > span {
+  font-size: 35px;
+}
+
+.escape-complete-banner p {
+  color: var(--escape-muted);
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.escape-footer {
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid #ffffff15;
+  padding: 25px 0;
+  color: var(--escape-muted);
+  font-size: 11px;
+  position: relative;
+  z-index: 1;
+}
+
+.escape-footer strong {
+  color: white;
+  letter-spacing: 1px;
+}
+
+.escape-footer p {
+  margin: 0;
+}
+
+@media (max-width: 1000px) {
+  .escape-language-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .escape-hero-art {
+    width: 220px;
+  }
+}
+
+@media (max-width: 750px) {
+  .escape-page {
+    padding: 0 5%;
+  }
+
+  .escape-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px 0;
+  }
+
+  .escape-hero-art {
+    align-self: center;
+  }
+
+  .escape-game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .escape-rooms-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .escape-header {
+    min-height: 75px;
+  }
+
+  .escape-brand h1 {
+    font-size: 15px;
+  }
+
+  .escape-brand-icon {
+    font-size: 26px;
+  }
+
+  .escape-xp {
+    padding: 8px 10px;
+  }
+
+  .escape-language-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .escape-language-card {
+    min-height: 160px;
+    padding: 15px;
+  }
+
+  .escape-rooms-grid,
+  .escape-options {
+    grid-template-columns: 1fr;
+  }
+
+  .escape-progress-card {
+    gap: 12px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .escape-footer {
+    flex-wrap: wrap;
+  }
+
+  .escape-footer p {
+    order: 3;
+    width: 100%;
+  }
+
+  .escape-hero-stats {
+    gap: 20px;
+  }
+}

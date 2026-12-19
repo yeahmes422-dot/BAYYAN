@@ -1,0 +1,35 @@
+/* BAYYAN Italian course — Italian tricolour inspired palette */
+.italian-course {
+  --sp-green: #16865b;
+  --sp-primary: #16865b;
+  --sp-accent: #e36b5d;
+  --sp-soft: #f5f1e7;
+  --sp-border: #d9e5d9;
+  --sp-text: #26352d;
+  --sp-muted: #718078;
+}
+.italian-course .sp-topbar { border-bottom-color: #d9e5d9; }
+.italian-course .sp-brand-mark { background: linear-gradient(135deg,#08794d,#e36b5d); }
+.italian-course .sp-nav-item.active { color: #08794d; background: #e8f3ec; }
+.italian-course .sp-button-primary { background: linear-gradient(120deg,#08794d,#20a36d); box-shadow: 0 8px 20px rgba(8,121,77,.18); }
+.italian-course .sp-button-primary:hover { filter: brightness(1.05); }
+.italian-course .sp-kicker { color: #08794d; }
+.italian-course .sp-progress-fill,
+.italian-course .sp-lesson-progress-fill { background: linear-gradient(90deg,#08794d,#48b985); }
+.italian-course .sp-unit-card.active,
+.italian-course .sp-lesson-card.active { border-color: #20a36d; }
+.italian-course .sp-course-label { color: #08794d; }
+.italian-course .sp-top-stat.xp { color: #08794d; }
+.italian-course .sp-puzzles-hero,
+.italian-course .sp-tasks-hero { background: linear-gradient(120deg,#edf5ed,#f7eee7 60%,#fff8ed); }
+.italian-course .sp-profile-hero { background: linear-gradient(120deg,#edf5ed,#f7eee7 58%,#fff8ed); }
+.italian-course .sp-store-hero { background: linear-gradient(120deg,#edf5ed,#f7eee7); }
+.italian-course .sp-button-ghost { border-color: #c8ddce; color: #08794d; }
+.italian-course .sp-answer-option.selected { border-color: #16865b; background: #edf7f0; }
+.italian-course .sp-daily-task.completed { border-color: #b7d9c4; }
+.italian-course .sp-theme-ocean { background: #eaf6fb !important; }
+@media (prefers-color-scheme: dark) {
+  .italian-course { --sp-text: #edf4ef; --sp-muted: #aebdb3; --sp-soft: #202a24; --sp-border: #3b5144; }
+  .italian-course .sp-nav-item.active { color: #8fe0b2; background: #263b30; }
+  .italian-course .sp-answer-option.selected { background: #263b30; }
+}
