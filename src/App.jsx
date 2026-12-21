@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react'
 import { supabase } from './lib/supabase'
 import './App.css'
+import ArabicLabVoice from './components/ArabicLabVoice.jsx'
 import { useNavigate } from 'react-router-dom'
 
 const features = [
@@ -15,7 +16,7 @@ const features = [
   {
     icon: '🌍',
     title: 'القاموس الذكي',
-    description: 'تعلم وترجم الكلمات بين اللغات الخمسة والعربية.',
+    description: 'تعلم وترجم الكلمات بين العربية والإنجليزية والفرنسية.',
     color: 'blue',
     tag: 'تعدد اللغات',
   },
@@ -72,8 +73,8 @@ const languages = [
     name: 'الألمانية',
     englishName: 'Deutsch',
     description: 'ابدأ اكتشاف اللغة الألمانية ومفرداتها.',
-    status: 'متاحة الآن',
-    available: true,
+    status: 'قريبًا',
+    available: false,
     color: 'language-dark',
   },
   {
@@ -81,10 +82,10 @@ const languages = [
     flag: '🇮🇹',
     name: 'الإيطالية',
     englishName: 'Italiano',
-    description: 'ابدأ رحلتك مع اللغة الإيطالية من الصفر حتى الطلاقة.',
-    status: 'متاحة الآن',
-    available: true,
-    color: 'language-green',
+    description: 'افتح لنفسك بابًا جديدًا للتعلم والتواصل.',
+    status: 'قريبًا',
+    available: false,
+    color: 'language-purple',
   },
 ]
 
@@ -121,6 +122,7 @@ function App() {
   const [activeTab, setActiveTab] = useState('الرئيسية')
   const [selectedLevel, setSelectedLevel] = useState(null)
   const [words, setWords] = useState([])
+  const [searchTerm, setSearchTerm] = useState('')
 
   const [savedWords, setSavedWords] = useState(() => {
     try {
@@ -155,6 +157,19 @@ function App() {
       JSON.stringify(savedWords)
     )
   }, [savedWords])
+
+  const filteredWords = words.filter((word) => {
+    const search = searchTerm.trim().toLowerCase()
+
+    return (
+      (word.ar ?? '').toLowerCase().includes(search) ||
+      (word.en ?? '').toLowerCase().includes(search) ||
+      (word.fr ?? '').toLowerCase().includes(search) ||
+      (word.es ?? '').toLowerCase().includes(search) ||
+      (word.de ?? '').toLowerCase().includes(search) ||
+      (word.it ?? '').toLowerCase().includes(search)
+    )
+  })
 
   const dayNumber = Math.floor(Date.now() / 86400000)
 
@@ -195,10 +210,8 @@ function App() {
     'الرئيسية',
     'اللغات',
     'المترجم',
-    'مدرس AI',
     'مختبر العربية',
     'القاموس',
-    'غرفة الهروب',
     'التحديات',
     'الإبداع',
   ]
@@ -206,7 +219,7 @@ function App() {
   const sectionIds = {
     الرئيسية: 'home',
     اللغات: 'languages',
-    'مختبر العربية': 'features',
+    'مختبر العربية': 'arabic-ai-studio',
     التحديات: 'levels',
     الإبداع: 'cta',
   }
@@ -214,15 +227,18 @@ function App() {
   function handleTabClick(tab) {
     setActiveTab(tab)
 
-    const routes = {
-      المترجم: '/translator',
-      'مدرس AI': '/ai-tutor',
-      القاموس: '/dictionary',
-      'غرفة الهروب': '/escape-room',
+    if (tab === 'المترجم') {
+      navigate('/translator')
+      return
     }
 
-    if (routes[tab]) {
-      navigate(routes[tab])
+    if (tab === 'القاموس') {
+      navigate('/dictionary')
+      return
+    }
+
+    if (tab === 'الإبداع') {
+      navigate('/notes')
       return
     }
 
@@ -247,13 +263,39 @@ function App() {
     handleTabClick(featureTabs[index])
   }
 
+  function openLanguage(languageId) {
+    const courseRoutes = {
+      en: '/english-course',
+      fr: '/french-course',
+      es: '/spanish-course',
+      de: '/german-course',
+      it: '/italian-course',
+    }
+
+    // If the learner already created a profile for this language,
+    // go straight to the course instead of repeating the setup screen.
+    try {
+      const savedProfile = localStorage.getItem(`bayyan-learning-profile-${languageId}`)
+      const profile = savedProfile ? JSON.parse(savedProfile) : null
+      if (profile?.level && profile?.goal && courseRoutes[languageId]) {
+        localStorage.setItem('bayyan-current-learning-profile', JSON.stringify(profile))
+        navigate(courseRoutes[languageId])
+        return
+      }
+    } catch (error) {
+      console.warn('Could not read the saved learning profile:', error)
+    }
+
+    navigate(`/learning-setup/${languageId}`)
+  }
+
   function handleLanguageClick(language) {
     if (!language.available) {
       alert(`لغة ${language.name} ستكون متاحة قريبًا!`)
       return
     }
 
-    navigate(`/learning-setup/${language.id}`)
+    openLanguage(language.id)
   }
 
   return (
@@ -333,7 +375,7 @@ function App() {
 
               <button
                 className="primary-button"
-                onClick={() => navigate('/learning-setup/en')}
+                onClick={() => openLanguage('en')}
               >
                 🇬🇧 ابدأ تعلم الإنجليزية
               </button>
@@ -393,6 +435,9 @@ function App() {
           </div>
         </section>
 
+        {/* Arabic Language Lab + AI Voice Tutor */}
+        <ArabicLabVoice />
+
         {/* Languages Section */}
         <section className="languages-section" id="languages">
           <div className="section-heading">
@@ -422,7 +467,13 @@ function App() {
                     {language.flag}
                   </span>
 
-                  <span className="language-status available">
+                  <span
+                    className={
+                      language.available
+                        ? 'language-status available'
+                        : 'language-status coming-soon'
+                    }
+                  >
                     {language.status}
                   </span>
                 </div>
@@ -436,7 +487,9 @@ function App() {
                 <p>{language.description}</p>
 
                 <span className="language-card-action">
-                  ابدأ التعلم ←
+                  {language.available
+                    ? 'ابدأ التعلم ←'
+                    : 'ترقب الإطلاق ✨'}
                 </span>
               </button>
             ))}
@@ -507,11 +560,25 @@ function App() {
                 <h2>{dailyWord.ar}</h2>
 
                 <div className="word-translations">
-                  {dailyWord.en && <span>{dailyWord.en}</span>}
-                  {dailyWord.fr && <span>{dailyWord.fr}</span>}
-                  {dailyWord.es && <span>{dailyWord.es}</span>}
-                  {dailyWord.de && <span>{dailyWord.de}</span>}
-                  {dailyWord.it && <span>{dailyWord.it}</span>}
+                  {dailyWord.en && (
+                    <span>{dailyWord.en}</span>
+                  )}
+
+                  {dailyWord.fr && (
+                    <span>{dailyWord.fr}</span>
+                  )}
+
+                  {dailyWord.es && (
+                    <span>{dailyWord.es}</span>
+                  )}
+
+                  {dailyWord.de && (
+                    <span>{dailyWord.de}</span>
+                  )}
+
+                  {dailyWord.it && (
+                    <span>{dailyWord.it}</span>
+                  )}
                 </div>
 
                 {dailyWord.category && (
@@ -531,15 +598,10 @@ function App() {
                 </button>
               </>
             ) : (
-              <p>جارٍ تحميل كلمات القاموس...</p>
+              <p>
+                جارٍ تحميل كلمات القاموس...
+              </p>
             )}
-
-            <button
-              className="save-word-button"
-              onClick={() => navigate('/dictionary')}
-            >
-              افتح القاموس الكامل 📖
-            </button>
           </div>
         </section>
 

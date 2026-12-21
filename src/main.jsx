@@ -1,10 +1,11 @@
-
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import App from './App.jsx'
 import Translator from './pages/Translator.jsx'
+import Dictionary from './pages/Dictionary.jsx'
+import NotesPage from './pages/NotesPage.jsx'
 import EnglishCourse from './pages/EnglishCourse.jsx'
 import FrenchCourse from './pages/FrenchCourse.jsx'
 import SpanishCourse from './pages/SpanishCourse.jsx'
@@ -14,9 +15,6 @@ import LearningSetup from './pages/LearningSetup.jsx'
 import AuthPage from './pages/AuthPage.jsx'
 import AuthCallback from './pages/AuthCallback.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
-import AITutor from './pages/AITutor.jsx'
-import EscapeRoom from './pages/EscapeRoom.jsx'
-import Dictionary from './pages/Dictionary.jsx'
 
 import './index.css'
 
@@ -27,7 +25,8 @@ createRoot(document.getElementById('root')).render(
         <Route path="/" element={<App />} />
 
         <Route path="/translator" element={<Translator />} />
-
+        <Route path="/dictionary" element={<Dictionary />} />
+        <Route path="/notes" element={<NotesPage />} />
         <Route path="/english-course" element={<EnglishCourse />} />
         <Route path="/french-course" element={<FrenchCourse />} />
         <Route path="/spanish-course" element={<SpanishCourse />} />
@@ -42,10 +41,6 @@ createRoot(document.getElementById('root')).render(
         <Route path="/auth" element={<AuthPage />} />
         <Route path="/auth/callback" element={<AuthCallback />} />
         <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/dictionary" element={<Dictionary />} />
-
-        <Route path="/ai-tutor" element={<AITutor />} />
-        <Route path="/escape-room" element={<EscapeRoom />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

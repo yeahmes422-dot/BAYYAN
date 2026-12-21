@@ -289,7 +289,32 @@ function EnglishCourse() {
   const [lessonTitle, setLessonTitle] = useState('مرحبًا بالعالم')
   const [lessonRewarded, setLessonRewarded] = useState(false)
   const [activeNav, setActiveNav] = useState('learn')
+  const [matchPairs, setMatchPairs] = useState([])
+  const [matchWords, setMatchWords] = useState([])
+  const [matchMeanings, setMatchMeanings] = useState([])
+  const [matchSelectedWord, setMatchSelectedWord] = useState('')
+  const [matchSelectedMeaning, setMatchSelectedMeaning] = useState('')
+  const [matchFound, setMatchFound] = useState([])
+  const [matchScore, setMatchScore] = useState(0)
+  const [matchMessage, setMatchMessage] = useState('')
+  const [matchRewarded, setMatchRewarded] = useState(false)
+
   const [showMobileMenu, setShowMobileMenu] = useState(false)
+
+  // Puzzle game state (required by the puzzle UI and handlers).
+  const [puzzleMode, setPuzzleMode] = useState('all')
+  const [puzzleRunId, setPuzzleRunId] = useState(0)
+  const [puzzleProgress, setPuzzleProgress] = useState(readPuzzleProgress)
+  const [puzzleStarted, setPuzzleStarted] = useState(false)
+  const [puzzleTimed, setPuzzleTimed] = useState(false)
+  const [puzzleIndex, setPuzzleIndex] = useState(0)
+  const [puzzleSelected, setPuzzleSelected] = useState('')
+  const [puzzleOrdered, setPuzzleOrdered] = useState([])
+  const [puzzleFeedback, setPuzzleFeedback] = useState('')
+  const [puzzleScore, setPuzzleScore] = useState(0)
+  const [puzzleFinished, setPuzzleFinished] = useState(false)
+  const [puzzleShowHint, setPuzzleShowHint] = useState(false)
+  const [puzzleSeconds, setPuzzleSeconds] = useState(0)
   const [leaderboard, setLeaderboard] = useState([])
 const [leaderboardLoading, setLeaderboardLoading] = useState(false)
 const [leaderboardError, setLeaderboardError] = useState('')
@@ -303,20 +328,6 @@ const [storeCategory, setStoreCategory] = useState('all')
 const [purchasingItem, setPurchasingItem] = useState('')
 const [equippedItems, setEquippedItems] = useState({ theme: '', mascot: '', profile: '' })
 const [equippingItem, setEquippingItem] = useState('')
-// English puzzles state
-const [puzzleMode, setPuzzleMode] = useState('all')
-const [puzzleRunId, setPuzzleRunId] = useState(0)
-const [puzzleProgress, setPuzzleProgress] = useState(readPuzzleProgress)
-const [puzzleIndex, setPuzzleIndex] = useState(0)
-const [puzzleTimed, setPuzzleTimed] = useState(false)
-const [puzzleFinished, setPuzzleFinished] = useState(false)
-const [puzzleSeconds, setPuzzleSeconds] = useState(0)
-const [puzzleStarted, setPuzzleStarted] = useState(false)
-const [puzzleSelected, setPuzzleSelected] = useState('')
-const [puzzleOrdered, setPuzzleOrdered] = useState([])
-const [puzzleFeedback, setPuzzleFeedback] = useState('')
-const [puzzleScore, setPuzzleScore] = useState(0)
-const [puzzleShowHint, setPuzzleShowHint] = useState(false)
 
   const allLessons = useMemo(() => units.flatMap(unit => unit.lessons), [])
   const completedCount = completedLessons.length
@@ -1231,6 +1242,118 @@ function checkSentence() {
     )
   }
 
+
+  function shuffleMatchItems(items) {
+    const copy = [...items]
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[copy[i], copy[j]] = [copy[j], copy[i]]
+    }
+    return copy
+  }
+
+  function startMatches() {
+    const source = (Array.isArray(lessonVocabulary) ? lessonVocabulary : [])
+      .filter(item => item?.word && item?.meaning)
+    const selected = shuffleMatchItems(source).slice(0, 6).map((item, index) => ({
+      id: `${index}-${String(item.word)}-${String(item.meaning)}`,
+      word: String(item.word),
+      meaning: String(item.meaning),
+    }))
+    setMatchPairs(selected)
+    setMatchWords(shuffleMatchItems(selected))
+    setMatchMeanings(shuffleMatchItems(selected))
+    setMatchSelectedWord('')
+    setMatchSelectedMeaning('')
+    setMatchFound([])
+    setMatchScore(0)
+    setMatchMessage(selected.length ? 'اختار كلمة، وبعدها اختار معناها الصحيح.' : 'افتح درسًا وحمّل مفرداته أولًا، ثم ارجع للعبة.')
+    setMatchRewarded(false)
+    setActiveNav('matches')
+    setShowMobileMenu(false)
+  }
+
+  function chooseMatch(side, id) {
+    if (matchFound.includes(id)) return
+    const other = side === 'word' ? matchSelectedMeaning : matchSelectedWord
+    if (!other) {
+      side === 'word' ? setMatchSelectedWord(id) : setMatchSelectedMeaning(id)
+      setMatchMessage('اختيار جيد! اختار الطرف المطابق.')
+      return
+    }
+    if (other === id) {
+      const nextFound = [...matchFound, id]
+      setMatchFound(nextFound)
+      setMatchScore(score => score + 1)
+      setMatchMessage('إجابة صحيحة! ممتاز 🎉')
+      if (nextFound.length === matchPairs.length && matchPairs.length > 0 && !matchRewarded) {
+        setXp(current => current + 30)
+        setMatchRewarded(true)
+        setMatchMessage('كل المطابقات صحيحة! حصلت على +30 XP 🏆')
+      }
+    } else {
+      setMatchMessage('مش دي المطابقة الصحيحة، جرّب تاني 💪')
+    }
+    setMatchSelectedWord('')
+    setMatchSelectedMeaning('')
+  }
+
+  function renderMatchesPage() {
+    const finished = matchPairs.length > 0 && matchFound.length === matchPairs.length
+    const tileStyle = (selected, matched) => ({
+      minHeight: 64, width: '100%', padding: '14px 16px', borderRadius: 15,
+      border: `2px solid ${matched ? '#35a879' : selected ? 'var(--sp-primary, #6576c5)' : 'var(--sp-border, #e2e5f2)'}`,
+      background: matched ? 'rgba(53,168,121,.12)' : selected ? 'rgba(101,118,197,.12)' : 'var(--sp-card, #fff)',
+      color: 'var(--sp-text, #343a58)', fontWeight: 800, cursor: matched ? 'default' : 'pointer',
+      textAlign: 'center', opacity: matched ? .72 : 1,
+    })
+    return (
+      <section className="sp-content-section" style={{ width: '100%', maxWidth: 980, margin: '0 auto', gap: 20 }}>
+        <div className="sp-welcome-banner" style={{ alignItems: 'center' }}>
+          <div className="sp-welcome-copy">
+            <span className="sp-kicker">BAYYAN MATCH GAME · 🇬🇧</span>
+            <h1>لعبة المطابقة <span>Matches</span></h1>
+            <p>وصّل كل كلمة بمعناها الصحيح في {lessonTitle}، واجمع النقاط!</p>
+          </div>
+          <div style={{ fontSize: 54 }} aria-hidden="true">🧩</div>
+        </div>
+        <div className="sp-puzzle-hero-stats" style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+          <div><strong>{matchScore}/{matchPairs.length}</strong><small>مطابقات صحيحة</small></div>
+          <div><strong>{matchPairs.length ? Math.round(matchFound.length / matchPairs.length * 100) : 0}%</strong><small>التقدم</small></div>
+          <div><strong>+30</strong><small>XP عند الإكمال</small></div>
+        </div>
+        <div className="sp-activity-section" style={{ padding: 'clamp(18px, 3vw, 30px)', borderRadius: 20 }}>
+          {matchPairs.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: 24 }}>
+              <div style={{ fontSize: 48 }}>🎯</div>
+              <h2>جاهز لتحدي المطابقة؟</h2>
+              <p>هنستخدم كلمات ومعاني من مفردات الدرس الحالي.</p>
+              <button className="sp-button sp-button-primary" onClick={startMatches}>ابدأ الجولة</button>
+            </div>
+          ) : (
+            <>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 14 }}>
+                <div style={{ display: 'grid', gap: 10 }}>
+                  <h3 style={{ textAlign: 'center', margin: '0 0 6px' }}>الكلمات</h3>
+                  {matchWords.map(item => <button key={`w-${item.id}`} type="button" disabled={matchFound.includes(item.id)} onClick={() => chooseMatch('word', item.id)} style={tileStyle(matchSelectedWord === item.id, matchFound.includes(item.id))}>{item.word}{matchFound.includes(item.id) ? ' ✓' : ''}</button>)}
+                </div>
+                <div style={{ display: 'grid', gap: 10 }}>
+                  <h3 style={{ textAlign: 'center', margin: '0 0 6px' }}>المعاني</h3>
+                  {matchMeanings.map(item => <button key={`m-${item.id}`} type="button" disabled={matchFound.includes(item.id)} onClick={() => chooseMatch('meaning', item.id)} style={tileStyle(matchSelectedMeaning === item.id, matchFound.includes(item.id))}>{item.meaning}{matchFound.includes(item.id) ? ' ✓' : ''}</button>)}
+                </div>
+              </div>
+              <p role="status" aria-live="polite" style={{ textAlign: 'center', fontWeight: 800, marginTop: 18 }}>{finished ? '🏆 أحسنت! أنهيت الجولة بنجاح.' : matchMessage}</p>
+              <div style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap' }}>
+                <button className="sp-button sp-button-ghost" onClick={startMatches}>إعادة الجولة ↻</button>
+                <button className="sp-button sp-button-primary" onClick={() => { setActiveNav('learn'); setPhase('world') }}>العودة للتعلم</button>
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+    )
+  }
+
   function renderLessonContent() {
     if (phase === 'placement') return renderPlacement()
     if (phase === 'placement-result' && placementResult) return renderPlacementResult()
@@ -1427,7 +1550,7 @@ function checkSentence() {
           <div className="sp-sidebar-heading">مساحة التعلم</div>
           <button className={`sp-nav-item ${activeNav === 'learn' ? 'active' : ''}`}
             onClick={() => { setPhase('world'); setActiveNav('learn'); setShowMobileMenu(false) }}><span>🧭</span> تعلم</button>
-          <button className="sp-nav-item" onClick={() => setAiMessage('قريبًا: تحديات مباشرة مع أصدقائك!')}><span>⚔️</span> المباريات <em>قريبًا</em></button>
+          <button className={`sp-nav-item ${activeNav === 'matches' ? 'active' : ''}`} onClick={startMatches}><span>⚔️</span> المباريات</button>
           <button className={`sp-nav-item ${activeNav === 'puzzles' ? 'active' : ''}`} onClick={() => startPuzzleSession('all', false)}><span>🧩</span> الألغاز اليومية</button>
           <button
             className={`sp-nav-item ${activeNav === 'leaderboard' ? 'active' : ''}`}
@@ -1454,7 +1577,7 @@ function checkSentence() {
         </aside>
 
         <main className="sp-main">
-          {activeNav === 'puzzles' ? (
+          {activeNav === 'matches' ? renderMatchesPage() : activeNav === 'puzzles' ? (
             <section className="sp-puzzles-page">
               <div className="sp-puzzles-hero">
                 <div><span className="sp-kicker">BAYYAN BRAIN GAMES</span><h1>وقت الألغاز! 🧩</h1><p>درّب ذاكرتك وطوّر الإنجليزية باللعب، واجمع 5 XP عن كل إجابة صحيحة.</p></div>
@@ -1660,7 +1783,7 @@ function checkSentence() {
               <section className="sp-learning-column">
                 <div className="sp-welcome-banner">
                   <div className="sp-welcome-copy">
-                    <span className="sp-kicker">¡HELLO, FRIEND!</span>
+                    <span className="sp-kicker">¡HOLA, AMIGO!</span>
                     <h1>رحلتك في الإنجليزية <span>تبدأ من هنا</span></h1>
                     <p>خطوة صغيرة كل يوم، ونتيجة كبيرة مع الوقت. هيا نتعلم مع بَيِّن!</p>
                     <button className="sp-button sp-button-primary"
@@ -1671,7 +1794,7 @@ function checkSentence() {
                   </div>
                   <div className="sp-welcome-art">
                     <span className="sp-art-sun">☀</span><div className="sp-flag"><i /><i /><i /></div>
-                    <div className="sp-fox">🦊</div><div className="sp-speech-bubble">¡lets go! ✨</div>
+                    <div className="sp-fox">🦊</div><div className="sp-speech-bubble">¡Vamos! ✨</div>
                   </div>
                 </div>
 
