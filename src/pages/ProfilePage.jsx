@@ -11,14 +11,19 @@ const ESCAPE_STORAGE_KEY = 'bayyan_escape_room_v1'
 function readStoredNumber(keys) {
   for (const key of keys) {
     const raw = localStorage.getItem(key)
+
     if (raw === null) continue
 
     try {
       const parsed = JSON.parse(raw)
 
-      if (typeof parsed === 'number') return Math.max(0, parsed)
+      if (typeof parsed === 'number') {
+        return Math.max(0, parsed)
+      }
 
-      if (Array.isArray(parsed)) return parsed.length
+      if (Array.isArray(parsed)) {
+        return parsed.length
+      }
 
       if (parsed && typeof parsed === 'object') {
         return Math.max(
@@ -35,7 +40,10 @@ function readStoredNumber(keys) {
       }
     } catch {
       const number = Number(raw)
-      if (Number.isFinite(number)) return Math.max(0, number)
+
+      if (Number.isFinite(number)) {
+        return Math.max(0, number)
+      }
     }
   }
 
@@ -105,6 +113,7 @@ export default function ProfilePage() {
 
   const refreshStats = useCallback(() => {
     const stats = getAllStats()
+
     setXp(stats.xp)
     setLessons(stats.lessons)
   }, [])
@@ -114,15 +123,18 @@ export default function ProfilePage() {
 
     async function loadProfile() {
       try {
+        // Read the locally persisted Supabase session.
         const { data: authData, error: authError } =
-          await supabase.auth.getUser()
+          await supabase.auth.getSession()
 
         if (authError) throw authError
 
-        const currentUser = authData.user
+        const currentUser = authData.session?.user
 
         if (!currentUser) {
-          navigate('/auth', { replace: true })
+          if (active) {
+            navigate('/auth', { replace: true })
+          }
           return
         }
 
@@ -148,6 +160,7 @@ export default function ProfilePage() {
 
         setUser(currentUser)
         setUsername(initialName)
+
         setAvatarUrl(
           profile?.avatar_url ||
           currentUser.user_metadata?.avatar_url ||
@@ -165,7 +178,9 @@ export default function ProfilePage() {
           setError(err.message || 'Could not load your profile.')
         }
       } finally {
-        if (active) setLoading(false)
+        if (active) {
+          setLoading(false)
+        }
       }
     }
 
@@ -179,6 +194,7 @@ export default function ProfilePage() {
 
     return () => {
       active = false
+
       window.removeEventListener('focus', handleFocus)
       window.removeEventListener('storage', handleStorage)
     }
@@ -192,7 +208,10 @@ export default function ProfilePage() {
       return
     }
 
-    if (!user) return
+    if (!user) {
+      setError('No active user session. Please sign in again.')
+      return
+    }
 
     setSaving(true)
     setError('')
@@ -214,13 +233,16 @@ export default function ProfilePage() {
 
       const { error: saveError } = await supabase
         .from('student_profiles')
-        .upsert({
-          user_id: user.id,
-          display_name: cleanName,
-          avatar_url: cleanAvatar,
-        }, {
-          onConflict: 'user_id',
-        })
+        .upsert(
+          {
+            user_id: user.id,
+            display_name: cleanName,
+            avatar_url: cleanAvatar,
+          },
+          {
+            onConflict: 'user_id',
+          }
+        )
 
       if (saveError) throw saveError
 
@@ -235,6 +257,7 @@ export default function ProfilePage() {
 
   const handleSignOut = async () => {
     const confirmed = window.confirm('Are you sure you want to sign out?')
+
     if (!confirmed) return
 
     const { error: signOutError } = await supabase.auth.signOut()
@@ -325,6 +348,7 @@ export default function ProfilePage() {
 
             <div>
               <h3>{username || 'BAYYAN Student'}</h3>
+
               <p>
                 {isGuest
                   ? 'Guest learner'
@@ -338,6 +362,7 @@ export default function ProfilePage() {
           <form onSubmit={saveProfile} className="profile-form">
             <div className="profile-field">
               <label htmlFor="profile-username">Username</label>
+
               <input
                 id="profile-username"
                 type="text"
@@ -347,11 +372,13 @@ export default function ProfilePage() {
                 maxLength={30}
                 required
               />
+
               <small>This name will appear on your profile.</small>
             </div>
 
             <div className="profile-field">
               <label htmlFor="profile-email">Email address</label>
+
               <input
                 id="profile-email"
                 type="email"
@@ -359,6 +386,7 @@ export default function ProfilePage() {
                 placeholder={isGuest ? 'Guest account' : 'No email'}
                 readOnly
               />
+
               {isGuest && (
                 <small>
                   You are using a guest account. Connect Google to keep
@@ -371,6 +399,7 @@ export default function ProfilePage() {
               <label htmlFor="profile-avatar">
                 Avatar image URL (optional)
               </label>
+
               <input
                 id="profile-avatar"
                 type="url"
@@ -416,6 +445,7 @@ export default function ProfilePage() {
             <div>
               <strong>{streak} days</strong>
               <small>Learning streak</small>
+
               {longestStreak > 0 && (
                 <small>Best: {longestStreak} days</small>
               )}
@@ -436,7 +466,9 @@ export default function ProfilePage() {
 
           <div>
             <h2>Ready to start learning?</h2>
-            <p>Choose your language and build your learning journey.</p>
+            <p>
+              Choose your language and build your learning journey.
+            </p>
           </div>
 
           <button onClick={() => navigate('/')}>

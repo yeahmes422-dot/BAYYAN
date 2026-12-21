@@ -65,13 +65,17 @@ export default function AuthPage() {
           )
         }
       } else {
-        const { error: loginError } =
+        const { data, error: loginError } =
           await supabase.auth.signInWithPassword({
             email: email.trim(),
             password,
           })
 
         if (loginError) throw loginError
+
+        if (!data.session) {
+          throw new Error('Login succeeded but no session was created.')
+        }
 
         navigate('/', { replace: true })
       }
@@ -133,20 +137,41 @@ export default function AuthPage() {
     setMessage('')
 
     try {
-      const { data, error: sessionError } =
+      // First check whether a session already exists.
+      const { data: currentData, error: sessionError } =
         await supabase.auth.getSession()
 
       if (sessionError) throw sessionError
 
-      if (data.session) {
-        navigate('/', { replace: true })
-        return
+      let session = currentData.session
+
+      // Create a guest session only when there is no active session.
+      if (!session?.user) {
+        const { data, error: guestError } =
+          await supabase.auth.signInAnonymously()
+
+        if (guestError) throw guestError
+
+        session = data.session
       }
 
-      const { error: guestError } =
-        await supabase.auth.signInAnonymously()
+      if (!session?.user) {
+        throw new Error(
+          'Guest account was created, but no active session was returned.'
+        )
+      }
 
-      if (guestError) throw guestError
+      // Confirm that the session can be read back.
+      const { data: verifiedData, error: verifyError } =
+        await supabase.auth.getSession()
+
+      if (verifyError) throw verifyError
+
+      if (!verifiedData.session?.user) {
+        throw new Error(
+          'Guest session could not be restored. Please try again.'
+        )
+      }
 
       navigate('/', { replace: true })
     } catch (err) {
@@ -163,7 +188,6 @@ export default function AuthPage() {
       <div className="auth-background-shape shape-two" />
 
       <section className="auth-card">
-
         <div className="auth-brand">
           <div className="auth-logo">B</div>
           <span>BAYYAN</span>
@@ -214,7 +238,6 @@ export default function AuthPage() {
         </div>
 
         <form onSubmit={handleEmailSubmit} className="auth-form">
-
           {mode === 'signup' && (
             <div className="auth-field">
               <label htmlFor="username">Username</label>
@@ -340,7 +363,6 @@ export default function AuthPage() {
           By continuing, you agree to make your learning
           journey better with BAYYAN.
         </p>
-
       </section>
 
       <div className="auth-bottom-text">
