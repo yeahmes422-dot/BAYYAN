@@ -5,7 +5,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import App from './App.jsx'
 import Translator from './pages/Translator.jsx'
 import Dictionary from './pages/Dictionary.jsx'
-import NotesPage from './pages/NotesPage.jsx'
+import NotesPage from "./components/NotesPage.jsx";
 import EnglishCourse from './pages/EnglishCourse.jsx'
 import FrenchCourse from './pages/FrenchCourse.jsx'
 import SpanishCourse from './pages/SpanishCourse.jsx'
