@@ -12,18 +12,25 @@ export default function AuthCallback() {
 
     const finishAuth = async () => {
       try {
-        const { error } = await supabase.auth.refreshSession()
+        // getSession waits for Supabase initialization and OAuth callback handling.
+        const { data, error } = await supabase.auth.getSession()
 
         if (error) throw error
+
+        if (!data.session) {
+          throw new Error(
+            'No active session was found. Please try signing in again.'
+          )
+        }
 
         if (active) {
           navigate('/profile', { replace: true })
         }
       } catch (err) {
+        console.error('Auth callback error:', err)
+
         if (active) {
-          setMessage(
-            err.message || 'Could not finish authentication.'
-          )
+          setMessage(err.message || 'Could not finish authentication.')
         }
       }
     }
