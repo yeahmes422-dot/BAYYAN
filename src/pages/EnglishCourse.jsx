@@ -289,6 +289,21 @@ function EnglishCourse() {
   const [lessonTitle, setLessonTitle] = useState('مرحبًا بالعالم')
   const [lessonRewarded, setLessonRewarded] = useState(false)
   const [activeNav, setActiveNav] = useState('learn')
+
+// English puzzles state
+const [puzzleMode, setPuzzleMode] = useState('all')
+const [puzzleStarted, setPuzzleStarted] = useState(false)
+const [puzzleTimed, setPuzzleTimed] = useState(false)
+const [puzzleIndex, setPuzzleIndex] = useState(0)
+const [puzzleSelected, setPuzzleSelected] = useState('')
+const [puzzleOrdered, setPuzzleOrdered] = useState([])
+const [puzzleFeedback, setPuzzleFeedback] = useState('')
+const [puzzleScore, setPuzzleScore] = useState(0)
+const [puzzleFinished, setPuzzleFinished] = useState(false)
+const [puzzleShowHint, setPuzzleShowHint] = useState(false)
+const [puzzleSeconds, setPuzzleSeconds] = useState(0)
+const [puzzleRunId, setPuzzleRunId] = useState(0)
+const [puzzleProgress, setPuzzleProgress] = useState(readPuzzleProgress)
   const [matchPairs, setMatchPairs] = useState([])
   const [matchWords, setMatchWords] = useState([])
   const [matchMeanings, setMatchMeanings] = useState([])
@@ -300,21 +315,6 @@ function EnglishCourse() {
   const [matchRewarded, setMatchRewarded] = useState(false)
 
   const [showMobileMenu, setShowMobileMenu] = useState(false)
-
-  // Puzzle game state (required by the puzzle UI and handlers).
-  const [puzzleMode, setPuzzleMode] = useState('all')
-  const [puzzleRunId, setPuzzleRunId] = useState(0)
-  const [puzzleProgress, setPuzzleProgress] = useState(readPuzzleProgress)
-  const [puzzleStarted, setPuzzleStarted] = useState(false)
-  const [puzzleTimed, setPuzzleTimed] = useState(false)
-  const [puzzleIndex, setPuzzleIndex] = useState(0)
-  const [puzzleSelected, setPuzzleSelected] = useState('')
-  const [puzzleOrdered, setPuzzleOrdered] = useState([])
-  const [puzzleFeedback, setPuzzleFeedback] = useState('')
-  const [puzzleScore, setPuzzleScore] = useState(0)
-  const [puzzleFinished, setPuzzleFinished] = useState(false)
-  const [puzzleShowHint, setPuzzleShowHint] = useState(false)
-  const [puzzleSeconds, setPuzzleSeconds] = useState(0)
   const [leaderboard, setLeaderboard] = useState([])
 const [leaderboardLoading, setLeaderboardLoading] = useState(false)
 const [leaderboardError, setLeaderboardError] = useState('')
@@ -1313,7 +1313,7 @@ function checkSentence() {
           <div className="sp-welcome-copy">
             <span className="sp-kicker">BAYYAN MATCH GAME · 🇬🇧</span>
             <h1>لعبة المطابقة <span>Matches</span></h1>
-            <p>وصّل كل كلمة بمعناها الصحيح في {lessonTitle}، واجمع النقاط!</p>
+            <p>وصّل كل كلمة بمعناها الصحيح في اللغة الإنجليزية، واجمع النقاط!</p>
           </div>
           <div style={{ fontSize: 54 }} aria-hidden="true">🧩</div>
         </div>

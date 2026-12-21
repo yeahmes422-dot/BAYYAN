@@ -112,6 +112,27 @@ const units = [
     }),
   })),
 ]
+
+const puzzleBank = [
+  { id: 'fr-p1', type: 'choice', level: 'A1', title: 'معنى الكلمة', prompt: 'ما معنى كلمة «Chien»؟', options: ['قطة', 'كلب', 'حصان', 'طائر'], answer: 'كلب', hint: 'حيوان أليف ينبح 🐶', explanation: 'Chien تعني كلب.' },
+  { id: 'fr-p2', type: 'order', level: 'A1', title: 'رتّب الجملة', prompt: 'رتّب الكلمات لتقول: أنا أحب القهوة.', words: ['café', 'J’aime', 'le'], answer: ['J’aime', 'le', 'café'], hint: 'ابدأ بـ J’aime.', explanation: 'J’aime le café = أنا أحب القهوة.' },
+  { id: 'fr-p3', type: 'choice', level: 'A1', title: 'اختار الترجمة', prompt: 'كيف تقول «صباح الخير»؟', options: ['Bonne nuit', 'Bonsoir', 'Bonjour', 'Au revoir'], answer: 'Bonjour', hint: 'تُقال عند التحية صباحًا.', explanation: 'Bonjour تعني مرحبًا / صباح الخير.' },
+  { id: 'fr-p4', type: 'fill', level: 'A2', title: 'كمّل الجملة', prompt: 'J’___ le français tous les jours. (أدرس)', options: ['étudie', 'étudies', 'étudions', 'étudiez'], answer: 'étudie', hint: 'مع Je نستخدم étudie.', explanation: 'Je étudie (والأصح في النطق والكتابة: J’étudie) تعني أنا أدرس.' },
+  { id: 'fr-p5', type: 'choice', level: 'A2', title: 'خمن الكلمة', prompt: 'ما معنى «Eau»؟', options: ['الخبز', 'الماء', 'الحليب', 'العصير'], answer: 'الماء', hint: 'نحتاجه كل يوم 💧', explanation: 'Eau تعني الماء.' },
+  { id: 'fr-p6', type: 'order', level: 'A2', title: 'رتّب السؤال', prompt: 'رتّب الكلمات لتسأل: أين الحمام؟', words: ['toilettes', 'sont', 'Où', 'les', '?'], answer: ['Où', 'sont', 'les', 'toilettes', '?'], hint: 'ابدأ بأداة السؤال Où.', explanation: 'Où sont les toilettes ? = أين الحمام؟' },
+  { id: 'fr-p7', type: 'fill', level: 'B1', title: 'اختار الفعل الصحيح', prompt: 'Hier, nous ___ au cinéma. (ذهبنا)', options: ['allons', 'irons', 'sommes allés', 'allions'], answer: 'sommes allés', hint: 'Hier تعني أمس؛ نستخدم passé composé.', explanation: 'Nous sommes allés = ذهبنا.' },
+  { id: 'fr-p8', type: 'choice', level: 'B1', title: 'افهم المعنى', prompt: '«Bien qu’il soit fatigué, il continue à travailler» تعني:', options: ['كان سعيدًا فتوقف', 'رغم أنه متعب، يواصل العمل', 'لم يكن يعمل', 'تعب لأنه نام'], answer: 'رغم أنه متعب، يواصل العمل', hint: 'Bien que = رغم أن.', explanation: 'الجملة تصف الاستمرار رغم التعب.' },
+  { id: 'fr-p9', type: 'fill', level: 'B2', title: 'تحدي القواعد', prompt: 'Il faut que tu ___ à l’heure. (تأتي)', options: ['viens', 'viennes', 'viendras', 'venais'], answer: 'viennes', hint: 'بعد Il faut que نستخدم subjonctif.', explanation: 'Viennes هي صيغة subjonctif مع tu.' },
+  { id: 'fr-p10', type: 'choice', level: 'B2', title: 'معنى التعبير', prompt: 'ما أقرب معنى لـ «Cependant»؟', options: ['بالإضافة إلى ذلك', 'مع ذلك', 'على سبيل المثال', 'بالتالي'], answer: 'مع ذلك', hint: 'تُستخدم للاستدراك.', explanation: 'Cependant تعني مع ذلك / رغم ذلك.' },
+  { id: 'fr-p11', type: 'order', level: 'B1', title: 'كوّن جملة', prompt: 'رتّب الكلمات: إذا كان لدي وقت، سأدرس.', words: ['temps,', 'Si', 'le', 'étudierai.', 'j’ai'], answer: ['Si', 'j’ai', 'le', 'temps,', 'étudierai.'], hint: 'ابدأ بـ Si.', explanation: 'Si j’ai le temps, j’étudierai. = إذا كان لدي وقت، سأدرس.' },
+  { id: 'fr-p12', type: 'choice', level: 'A2', title: 'تحدي المفردات', prompt: 'ما معنى «Souvent»؟', options: ['نادرًا', 'غدًا', 'غالبًا', 'أبدًا'], answer: 'غالبًا', hint: 'تعبير عن التكرار.', explanation: 'Souvent تعني غالبًا / كثيرًا.' },
+]
+
+function readPuzzleProgress() {
+  try { return JSON.parse(localStorage.getItem('bayyan-french-puzzles') || '{"completed":[],"best":0,"dailyDate":"","dailyCompleted":0}') }
+  catch { return { completed: [], best: 0, dailyDate: '', dailyCompleted: 0 } }
+}
+
 const placementQuestionBank = {
   A1: [
     { id: 'a1-1', level: 'A1', skill: 'المفردات', question: 'ماذا تعني كلمة Bonjour؟', options: ['شكرًا', 'مرحبًا', 'إلى اللقاء', 'من فضلك'], answer: 'مرحبًا' },
@@ -281,7 +302,6 @@ function FrenchCourse() {
   const [matchScore, setMatchScore] = useState(0)
   const [matchMessage, setMatchMessage] = useState('')
   const [matchRewarded, setMatchRewarded] = useState(false)
-
   const [showMobileMenu, setShowMobileMenu] = useState(false)
   const [leaderboard, setLeaderboard] = useState([])
 const [leaderboardLoading, setLeaderboardLoading] = useState(false)
@@ -297,6 +317,21 @@ const [purchasingItem, setPurchasingItem] = useState('')
 const [equippedItems, setEquippedItems] = useState({ theme: '', mascot: '', profile: '' })
 const [equippingItem, setEquippingItem] = useState('')
 
+const [puzzleMode, setPuzzleMode] = useState('all')
+const [puzzleStarted, setPuzzleStarted] = useState(false)
+const [puzzleTimed, setPuzzleTimed] = useState(false)
+const [puzzleIndex, setPuzzleIndex] = useState(0)
+const [puzzleSelected, setPuzzleSelected] = useState('')
+const [puzzleOrdered, setPuzzleOrdered] = useState([])
+const [puzzleFeedback, setPuzzleFeedback] = useState('')
+const [puzzleScore, setPuzzleScore] = useState(0)
+const [puzzleFinished, setPuzzleFinished] = useState(false)
+const [puzzleShowHint, setPuzzleShowHint] = useState(false)
+const [puzzleSeconds, setPuzzleSeconds] = useState(0)
+const [puzzleRunId, setPuzzleRunId] = useState(0)
+const [puzzleProgress, setPuzzleProgress] = useState(readPuzzleProgress)
+
+
   const allLessons = useMemo(() => units.flatMap(unit => unit.lessons), [])
   const completedCount = completedLessons.length
   const overallProgress = Math.round((completedCount / allLessons.length) * 100)
@@ -304,6 +339,54 @@ const [equippingItem, setEquippingItem] = useState('')
   const currentConversation = conversation[conversationIndex]
   const recommendedUnit = Math.max(1, Math.min(Number(placementResult?.recommendedUnit || 1), units.length))
   const recommendedStartIndex = (recommendedUnit - 1) * 3
+
+  const puzzleQuestions = useMemo(() => {
+    const filtered = puzzleMode === 'all' ? puzzleBank : puzzleMode === 'daily' ? puzzleBank.filter(q => ['A1', 'A2', 'B1'].includes(q.level)) : puzzleBank.filter(q => q.type === puzzleMode)
+    return shuffleArray(filtered).slice(0, puzzleMode === 'daily' ? 5 : 8)
+  }, [puzzleMode, puzzleRunId])
+  const currentPuzzle = puzzleQuestions[puzzleIndex]
+
+  useEffect(() => {
+    localStorage.setItem('bayyan-french-puzzles', JSON.stringify(puzzleProgress))
+  }, [puzzleProgress])
+
+  useEffect(() => {
+    if (!puzzleTimed || puzzleFinished || activeNav !== 'puzzles') return
+    if (puzzleSeconds <= 0) { setPuzzleFinished(true); setPuzzleFeedback('انتهى الوقت! جرّب مرة أخرى لتحسّن نتيجتك.'); return }
+    const timer = window.setTimeout(() => setPuzzleSeconds(value => value - 1), 1000)
+    return () => window.clearTimeout(timer)
+  }, [puzzleTimed, puzzleFinished, puzzleSeconds, activeNav])
+
+  function startPuzzleSession(mode = 'all', timed = false) {
+    setPuzzleMode(mode); setPuzzleStarted(true); setPuzzleTimed(timed); setPuzzleIndex(0)
+    setPuzzleSelected(''); setPuzzleOrdered([]); setPuzzleFeedback(''); setPuzzleScore(0)
+    setPuzzleFinished(false); setPuzzleShowHint(false); setPuzzleSeconds(timed ? 60 : 0)
+    setPuzzleRunId(value => value + 1); setActiveNav('puzzles'); setPhase('world'); setShowMobileMenu(false)
+  }
+
+  function answerPuzzle() {
+    if (!currentPuzzle || puzzleFeedback || puzzleFinished) return
+    const correct = currentPuzzle.type === 'order' ? JSON.stringify(puzzleOrdered) === JSON.stringify(currentPuzzle.answer) : puzzleSelected === currentPuzzle.answer
+    if (correct) { setPuzzleScore(value => value + 1); setPuzzleFeedback(`ممتاز! ${currentPuzzle.explanation}`) }
+    else setPuzzleFeedback(`مش مشكلة! الإجابة الصحيحة: ${Array.isArray(currentPuzzle.answer) ? currentPuzzle.answer.join(' ') : currentPuzzle.answer}. ${currentPuzzle.explanation}`)
+  }
+
+  function advancePuzzle() {
+    if (puzzleIndex + 1 >= puzzleQuestions.length) {
+      const today = getCairoDate()
+      const completed = [...new Set([...(puzzleProgress.completed || []), ...puzzleQuestions.map(q => q.id)])]
+      const dailyCompleted = puzzleProgress.dailyDate === today ? puzzleProgress.dailyCompleted : 0
+      setPuzzleProgress({ completed, best: Math.max(puzzleProgress.best || 0, puzzleScore), dailyDate: today, dailyCompleted: dailyCompleted + (puzzleMode === 'daily' ? 1 : 0) })
+      if (puzzleScore > 0) addXp(puzzleScore * 5)
+      setPuzzleFinished(true); return
+    }
+    setPuzzleIndex(value => value + 1); setPuzzleSelected(''); setPuzzleOrdered([]); setPuzzleFeedback(''); setPuzzleShowHint(false)
+  }
+
+  function addPuzzleWord(word) {
+    if (!puzzleFeedback) setPuzzleOrdered(value => [...value, word])
+  }
+
 
   // Previous units remain available for review. The recommended starting lesson is unlocked,
   // then the learner continues sequentially from that point.
@@ -1144,7 +1227,6 @@ function checkSentence() {
     )
   }
 
-
   function shuffleMatchItems(items) {
     const copy = [...items]
     for (let i = copy.length - 1; i > 0; i--) {
@@ -1463,7 +1545,7 @@ function checkSentence() {
           <button className={`sp-nav-item ${activeNav === 'learn' ? 'active' : ''}`}
             onClick={() => { setPhase('world'); setActiveNav('learn'); setShowMobileMenu(false) }}><span>🧭</span> تعلم</button>
           <button className={`sp-nav-item ${activeNav === 'matches' ? 'active' : ''}`} onClick={startMatches}><span>⚔️</span> المباريات</button>
-          <button className="sp-nav-item" onClick={() => setAiMessage('قريبًا: ألغاز يومية جديدة!')}><span>🧩</span> الألغاز اليومية</button>
+          <button className={`sp-nav-item ${activeNav === 'puzzles' ? 'active' : ''}`} onClick={() => startPuzzleSession('all', false)}><span>🧩</span> الألغاز اليومية</button>
           <button
             className={`sp-nav-item ${activeNav === 'leaderboard' ? 'active' : ''}`}
             onClick={loadLeaderboard}
@@ -1489,7 +1571,40 @@ function checkSentence() {
         </aside>
 
         <main className="sp-main">
-          {activeNav === 'matches' ? renderMatchesPage() : activeNav === 'profile' ? (
+          {activeNav === 'matches' ? renderMatchesPage() : activeNav === 'puzzles' ? (
+            <section className="sp-puzzles-page">
+              <div className="sp-puzzles-hero">
+                <div><span className="sp-kicker">BAYYAN BRAIN GAMES</span><h1>وقت الألغاز الفرنسية! 🧩</h1><p>درّب ذاكرتك وطوّر الفرنسية باللعب، واجمع 5 XP عن كل إجابة صحيحة.</p></div>
+                <div className="sp-puzzle-hero-stats"><div><strong>{puzzleProgress.completed?.length || 0}</strong><small>ألغاز تم حلها</small></div><div><strong>{puzzleProgress.best || 0}</strong><small>أفضل نتيجة</small></div><div><strong>{xp}</strong><small>إجمالي XP</small></div></div>
+              </div>
+              {!puzzleStarted ? (
+                <div className="sp-puzzle-mode-grid">
+                  <button className="sp-puzzle-mode-card" onClick={() => startPuzzleSession('all', false)}><span>🧩</span><strong>جولة متنوعة</strong><small>8 ألغاز من كل الأنواع</small><b>ابدأ اللعب ←</b></button>
+                  <button className="sp-puzzle-mode-card" onClick={() => startPuzzleSession('daily', false)}><span>📅</span><strong>تحدي اليوم</strong><small>5 ألغاز مختارة</small><b>ابدأ التحدي ←</b></button>
+                  <button className="sp-puzzle-mode-card" onClick={() => startPuzzleSession('order', false)}><span>🔤</span><strong>ترتيب الجمل</strong><small>كوّن جملًا فرنسية صحيحة</small><b>ابدأ التحدي ←</b></button>
+                  <button className="sp-puzzle-mode-card" onClick={() => startPuzzleSession('fill', false)}><span>✍️</span><strong>أكمل الجملة</strong><small>اختار الكلمة الناقصة</small><b>ابدأ التحدي ←</b></button>
+                  <button className="sp-puzzle-mode-card" onClick={() => startPuzzleSession('choice', false)}><span>🎯</span><strong>خمن المعنى</strong><small>مفردات وترجمة وفهم</small><b>ابدأ التحدي ←</b></button>
+                  <button className="sp-puzzle-mode-card sp-puzzle-timed" onClick={() => startPuzzleSession('all', true)}><span>⚡</span><strong>تحدي السرعة</strong><small>حل أكبر عدد خلال 60 ثانية</small><b>ابدأ التحدي ←</b></button>
+                </div>
+              ) : puzzleFinished ? (
+                <div className="sp-puzzle-result"><div className="sp-puzzle-result-icon">{puzzleScore >= puzzleQuestions.length * .7 ? '🏆' : '💪'}</div><span className="sp-kicker">ROUND COMPLETE</span><h2>{puzzleTimed && puzzleSeconds <= 0 ? 'انتهى الوقت!' : 'أحسنت يا بطل!'}</h2><div className="sp-puzzle-score">{puzzleScore} <small>/ {puzzleQuestions.length}</small></div><p>جمعت {puzzleScore * 5} XP في الجولة دي.</p><div className="sp-puzzle-result-actions"><button className="sp-button sp-button-primary" onClick={() => startPuzzleSession(puzzleMode, puzzleTimed)}>العب مرة تانية</button><button className="sp-button sp-button-ghost" onClick={() => { setPuzzleFinished(false); setPuzzleStarted(false); setPuzzleScore(0); setPuzzleFeedback(''); setPuzzleIndex(0) }}>كل الألعاب</button></div></div>
+              ) : currentPuzzle ? (
+                <div className="sp-puzzle-play-card">
+                  <div className="sp-puzzle-play-top"><button className="sp-back-map" onClick={() => { setPuzzleFinished(false); setPuzzleStarted(false); setPuzzleFeedback(''); setPuzzleScore(0); setPuzzleIndex(0) }}>← كل الألغاز</button><span>{puzzleIndex + 1} / {puzzleQuestions.length}</span>{puzzleTimed && <strong className={puzzleSeconds <= 15 ? 'urgent' : ''}>⏱️ {puzzleSeconds}s</strong>}</div>
+                  <div className="sp-puzzle-progress"><i style={{ width: `${((puzzleIndex + 1) / puzzleQuestions.length) * 100}%` }} /></div>
+                  <div className="sp-puzzle-type"><span>{currentPuzzle.type === 'order' ? '🔤' : currentPuzzle.type === 'fill' ? '✍️' : '🧠'}</span>{currentPuzzle.title}<small>{currentPuzzle.level}</small></div>
+                  <h2>{currentPuzzle.prompt}</h2>
+                  {currentPuzzle.type === 'order' ? (
+                    <><div className="sp-puzzle-answer-zone">{puzzleOrdered.length ? puzzleOrdered.map((word, index) => <button key={`${word}-${index}`} disabled={Boolean(puzzleFeedback)} onClick={() => setPuzzleOrdered(items => items.filter((_, i) => i !== index))}>{word} ×</button>) : <span>اضغط الكلمات بالترتيب الصحيح</span>}</div><div className="sp-puzzle-word-bank">{currentPuzzle.words.map((word, index) => <button key={`${word}-${index}`} disabled={Boolean(puzzleFeedback) || puzzleOrdered.filter(item => item === word).length >= currentPuzzle.words.slice(0, index + 1).filter(item => item === word).length} onClick={() => addPuzzleWord(word, index)}>{word}</button>)}</div></>
+                  ) : <div className="sp-puzzle-options">{currentPuzzle.options.map(option => <button key={option} className={puzzleSelected === option ? 'selected' : ''} disabled={Boolean(puzzleFeedback)} onClick={() => setPuzzleSelected(option)}>{option}</button>)}</div>}
+                  {!puzzleFeedback && <button className="sp-puzzle-hint" onClick={() => setPuzzleShowHint(value => !value)}>💡 {puzzleShowHint ? currentPuzzle.hint : 'اعرض تلميحًا'}</button>}
+                  {puzzleFeedback && <div className={`sp-puzzle-feedback ${puzzleFeedback.startsWith('ممتاز') ? 'correct' : 'incorrect'}`}>{puzzleFeedback}</div>}
+                  <div className="sp-puzzle-actions">{!puzzleFeedback ? <button className="sp-button sp-button-primary" disabled={currentPuzzle.type === 'order' ? puzzleOrdered.length !== currentPuzzle.answer.length : !puzzleSelected} onClick={answerPuzzle}>تحقق من الإجابة</button> : <button className="sp-button sp-button-primary" onClick={advancePuzzle}>{puzzleIndex + 1 === puzzleQuestions.length ? 'عرض النتيجة' : 'السؤال التالي ←'}</button>}</div>
+                </div>
+              ) : null}
+            </section>
+          ) : activeNav === 'profile' ? (
+
             <section className="sp-profile-page">
               <div className="sp-profile-hero">
                 <div className="sp-profile-avatar-wrap">

@@ -38,34 +38,100 @@ const defaultSentenceWords = ['llamo', 'Me', 'Yehia']
 const correctSentence = ['Me', 'llamo', 'Yehia']
 
 const units = [
-  {
-    id: 'unit-1', number: '01', title: 'البداية الجميلة',
-    subtitle: 'أول خطواتك في الإسبانية', icon: '🌱', color: 'mint',
-    lessons: [
-      { id: 'es-lesson-1', title: 'مرحبًا بالعالم', topic: 'التحيات والتعارف', description: 'تعلم كيف تلقي التحية وتعرّف بنفسك.', icon: '👋' },
-      { id: 'es-lesson-2', title: 'أصدقائي وعائلتي', topic: 'الأصدقاء والعائلة', description: 'تحدث عن أصدقائك وأفراد عائلتك.', icon: '👨‍👩‍👧' },
-      { id: 'es-lesson-3', title: 'يومي الجميل', topic: 'الحياة اليومية والروتين', description: 'عبّر عن يومك والأنشطة اليومية.', icon: '☀️' },
-    ],
-  },
-  {
-    id: 'unit-2', number: '02', title: 'في حياتنا اليومية',
-    subtitle: 'تعلم كلمات تستخدمها كل يوم', icon: '🌍', color: 'blue',
-    lessons: [
-      { id: 'es-lesson-4', title: 'الطعام والمشروبات', topic: 'الطعام والمشروبات في المطعم', description: 'اطلب طعامك ومشروبك بالإسبانية.', icon: '🍓' },
-      { id: 'es-lesson-5', title: 'بيتي وغرفتي', topic: 'المنزل والغرف والأثاث', description: 'صف منزلك والأشياء الموجودة فيه.', icon: '🏡' },
-      { id: 'es-lesson-6', title: 'الأرقام والألوان', topic: 'الأرقام والألوان والصفات', description: 'تعلم العد ووصف الأشياء.', icon: '🎨' },
-    ],
-  },
-  {
-    id: 'unit-3', number: '03', title: 'انطلق إلى العالم',
-    subtitle: 'استخدم الإسبانية في مواقف حقيقية', icon: '🚀', color: 'purple',
-    lessons: [
-      { id: 'es-lesson-7', title: 'هيا نسافر', topic: 'السفر والمطار والفندق', description: 'تعلم العبارات المهمة أثناء السفر.', icon: '✈️' },
-      { id: 'es-lesson-8', title: 'التسوق', topic: 'التسوق والأسعار والملابس', description: 'اسأل عن الأسعار واختر ما تريد.', icon: '🛍️' },
-      { id: 'es-lesson-9', title: 'تحدث بثقة', topic: 'محادثات إسبانية من الحياة الواقعية', description: 'اجمع ما تعلمته في محادثة متكاملة.', icon: '💬' },
-    ],
-  },
+  ...[
+    { title: 'البداية والتعارف', subtitle: 'قدّم نفسك وتعرّف على الآخرين', icon: '🌱', topics: ['التحيات والتوديع', 'تقديم نفسك والاسم', 'البلد واللغة والجنسية'] },
+    { title: 'الأشخاص والعائلة', subtitle: 'تحدث عن عائلتك وأصدقائك', icon: '👨\u200d👩\u200d👧', topics: ['أفراد العائلة', 'وصف الأشخاص', 'العلاقات والصداقات'] },
+    { title: 'الأرقام والوقت', subtitle: 'استخدم الأرقام واسأل عن الوقت', icon: '⏰', topics: ['الأرقام والعمر', 'أيام الأسبوع والتاريخ', 'الساعة والمواعيد'] },
+    { title: 'الطعام والشراب', subtitle: 'اطلب الطعام وتحدث عن ذوقك', icon: '🍓', topics: ['الأطعمة والمشروبات', 'في المطعم والمقهى', 'التفضيلات والطلبات'] },
+    { title: 'المنزل والحياة اليومية', subtitle: 'صف بيتك وروتينك', icon: '🏡', topics: ['الغرف والأثاث', 'الأعمال المنزلية', 'الروتين اليومي'] },
+    { title: 'المدينة والاتجاهات', subtitle: 'تحرك في المدينة واسأل عن الأماكن', icon: '🗺️', topics: ['الأماكن في المدينة', 'الاتجاهات والمواصلات', 'السؤال عن الطريق'] },
+    { title: 'التسوق والملابس', subtitle: 'اشترِ ما تحتاجه وتحدث عن الأسعار', icon: '🛍️', topics: ['الملابس والألوان', 'الأسعار والمقاسات', 'في المتجر والسوق'] },
+    { title: 'الهوايات والرياضة', subtitle: 'تحدث عن وقت فراغك واهتماماتك', icon: '⚽', topics: ['الهوايات والأنشطة', 'الرياضات والألعاب', 'دعوة الأصدقاء والخطط'] },
+    { title: 'الدراسة والعمل', subtitle: 'تحدث عن دراستك ومهنتك', icon: '📚', topics: ['المدرسة والجامعة', 'المهن وأماكن العمل', 'يوم العمل والدراسة'] },
+    { title: 'السفر والإقامة', subtitle: 'خطط لرحلة وتعامل مع مواقف السفر', icon: '✈️', topics: ['وسائل النقل والسفر', 'المطار ومحطة القطار', 'الفندق والحجز'] },
+    { title: 'وصف الماضي', subtitle: 'احكِ عن أحداث وتجارب سابقة', icon: '📖', topics: ['الماضي القريب', 'العطلات والذكريات', 'سرد أحداث بسيطة'] },
+    { title: 'الصحة والجسم', subtitle: 'صف جسمك واحتياجاتك الصحية', icon: '🩺', topics: ['أجزاء الجسم', 'الأعراض والصحة', 'زيارة الطبيب والصيدلية'] },
+    { title: 'الطقس والطبيعة', subtitle: 'صف الطقس والبيئة من حولك', icon: '🌦️', topics: ['حالة الطقس والفصول', 'الطبيعة والحيوانات', 'البيئة والحياة اليومية'] },
+    { title: 'المناسبات والاحتفالات', subtitle: 'تحدث عن المناسبات والتقاليد', icon: '🎉', topics: ['أعياد الميلاد', 'الأعياد والتقاليد', 'الدعوات والتهاني'] },
+    { title: 'المواقف الاجتماعية', subtitle: 'تواصل بثقة في المواقف اليومية', icon: '💬', topics: ['المحادثات القصيرة', 'إبداء الرأي البسيط', 'طلب المساعدة والاعتذار'] },
+    { title: 'خطط المستقبل', subtitle: 'تحدث عن نواياك وأهدافك', icon: '🚀', topics: ['الخطط القريبة', 'الأهداف والطموحات', 'التوقعات والاحتمالات'] },
+    { title: 'التجارب والخبرات', subtitle: 'شارك تجاربك وما تعلمته', icon: '🧭', topics: ['التجارب الشخصية', 'الإنجازات والتحديات', 'المقارنة بين التجارب'] },
+    { title: 'التواصل في العمل', subtitle: 'استخدم الإسبانية في بيئة العمل', icon: '💼', topics: ['اجتماعات العمل', 'الرسائل المهنية', 'المهام والتعاون'] },
+    { title: 'الإعلام والتقنية', subtitle: 'ناقش الأخبار والتكنولوجيا', icon: '📱', topics: ['الأجهزة والتطبيقات', 'وسائل التواصل', 'الأخبار والمعلومات'] },
+    { title: 'الثقافة والفنون', subtitle: 'اكتشف الثقافة والفنون الناطقة بالإسبانية', icon: '🎨', topics: ['الموسيقى والسينما', 'الكتب والفنون', 'الثقافات والعادات'] },
+    { title: 'الحياة المستقلة', subtitle: 'تعامل مع الخدمات والمهام اليومية', icon: '🏙️', topics: ['السكن والإيجار', 'البنوك والخدمات', 'المواعيد والإجراءات'] },
+    { title: 'القصص والحكايات', subtitle: 'اقرأ واحكِ قصصًا أطول', icon: '📚', topics: ['ترتيب أحداث القصة', 'الشخصيات والأحداث', 'الحكايات والتفاصيل'] },
+    { title: 'الآراء والنقاش', subtitle: 'عبّر عن رأيك وادعمه بأسباب', icon: '🗣️', topics: ['الموافقة والاختلاف', 'الأسباب والنتائج', 'النقاش باحترام'] },
+    { title: 'القواعد في السياق', subtitle: 'طوّر دقتك في بناء الجمل', icon: '🧩', topics: ['الأزمنة الماضية', 'المستقبل والشرط', 'الضمائر والروابط'] },
+    { title: 'حل المشكلات', subtitle: 'اشرح مشكلة واقترح حلولًا', icon: '🛠️', topics: ['شرح المشكلة', 'تقديم النصيحة', 'الحلول والبدائل'] },
+    { title: 'السفر المتقدم', subtitle: 'تعامل مع مواقف سفر غير متوقعة', icon: '🌍', topics: ['تغيير الحجوزات', 'الشكاوى في السفر', 'التجارب الثقافية'] },
+    { title: 'التعليم والتعلم', subtitle: 'ناقش أساليب الدراسة والتطوير', icon: '🎓', topics: ['طرق التعلم', 'الامتحانات والتقييم', 'التعلم مدى الحياة'] },
+    { title: 'المال والاقتصاد', subtitle: 'تحدث عن المال والاستهلاك', icon: '💶', topics: ['الميزانية والمصروفات', 'الشراء الذكي', 'الاقتصاد في الحياة'] },
+    { title: 'العلاقات والمجتمع', subtitle: 'ناقش العلاقات والقضايا الاجتماعية', icon: '🤝', topics: ['التواصل والعلاقات', 'المجتمع والتطوع', 'القيم والمسؤولية'] },
+    { title: 'العلوم والاكتشاف', subtitle: 'اقرأ عن العلوم والابتكار', icon: '🔬', topics: ['الاختراعات', 'العلوم والتجارب', 'الابتكار والتغيير'] },
+    { title: 'السرد المتقدم', subtitle: 'احكِ أحداثًا بتفاصيل وتسلسل واضح', icon: '🎬', topics: ['الحكاية من وجهات نظر', 'وصف المشاهد', 'التفاصيل والتشويق'] },
+    { title: 'الإقناع والتأثير', subtitle: 'قدّم حججًا واضحة ومقنعة', icon: '🎯', topics: ['بناء الحجة', 'الأمثلة والأدلة', 'الرد على الاعتراضات'] },
+    { title: 'اللغة الطبيعية', subtitle: 'استخدم تعبيرات شائعة بطلاقة أكبر', icon: '✨', topics: ['التعبيرات اليومية', 'الأفعال المركبة الشائعة', 'الفروق بين التعبيرات'] },
+    { title: 'العمل والدراسة المتقدمة', subtitle: 'ناقش موضوعات مهنية وأكاديمية', icon: '🧑\u200d💻', topics: ['العروض التقديمية', 'المقابلات المهنية', 'النقاش الأكاديمي'] },
+    { title: 'الإعلام والرأي العام', subtitle: 'حلل محتوى إعلاميًا وآراء مختلفة', icon: '📰', topics: ['قراءة المقالات', 'تحليل وجهات النظر', 'التحقق من المعلومات'] },
+    { title: 'البيئة والمستقبل', subtitle: 'ناقش تحديات العالم المعاصر', icon: '🌱', topics: ['التغير المناخي', 'الاستدامة', 'حلول للمستقبل'] },
+    { title: 'الأدب والثقافة', subtitle: 'تفاعل مع نصوص ثقافية متنوعة', icon: '📜', topics: ['الأدب الإسباني', 'الرموز الثقافية', 'تحليل النصوص'] },
+    { title: 'الدقة اللغوية', subtitle: 'حسّن أسلوبك وتجنب الأخطاء الشائعة', icon: '✍️', topics: ['تراكيب متقدمة', 'أخطاء شائعة', 'الترابط بين الجمل'] },
+    { title: 'النقاشات المعقدة', subtitle: 'ناقش قضايا متعددة الجوانب', icon: '⚖️', topics: ['عرض وجهات نظر متعارضة', 'التفاوض والتسوية', 'النقاش المنظم'] },
+    { title: 'التواصل الاحترافي', subtitle: 'اكتب وتحدث بأسلوب احترافي', icon: '🏢', topics: ['كتابة التقارير', 'المراسلات الرسمية', 'إدارة الحوار'] },
+    { title: 'التحليل والتلخيص', subtitle: 'لخّص المعلومات واستنتج الأفكار', icon: '🧠', topics: ['تلخيص النصوص', 'استخلاص النتائج', 'المقارنة والتحليل'] },
+    { title: 'الطلاقة في المواقف', subtitle: 'تحدث في مواقف متنوعة وعفوية', icon: '🎤', topics: ['المحادثات العفوية', 'التعامل مع سوء الفهم', 'إعادة الصياغة'] },
+    { title: 'الإسبانية في العالم', subtitle: 'تعرّف على تنوع الإسبانية ولهجاتها', icon: '🌎', topics: ['إسبانيا وأمريكا اللاتينية', 'اختلاف المفردات', 'اللهجات والسياقات'] },
+    { title: 'التفكير النقدي', subtitle: 'قيّم الأفكار والمصادر بوعي', icon: '🔍', topics: ['تمييز الحقيقة والرأي', 'تقييم المصادر', 'بناء استنتاج منطقي'] },
+    { title: 'الكتابة المتقدمة', subtitle: 'اكتب نصوصًا مترابطة وواضحة', icon: '📝', topics: ['المقالات', 'النصوص الوصفية والحجاجية', 'مراجعة الأسلوب'] },
+    { title: 'الاستماع المتقدم', subtitle: 'افهم كلامًا طبيعيًا متنوع السرعة', icon: '🎧', topics: ['التقاط الفكرة الرئيسية', 'التفاصيل والنبرة', 'المحادثات السريعة'] },
+    { title: 'المحادثة المتقدمة', subtitle: 'شارك في حوارات طويلة ومعقدة', icon: '🗨️', topics: ['إدارة حوار طويل', 'التعبير الدقيق', 'التفاعل التلقائي'] },
+    { title: 'مشروعات واقعية', subtitle: 'استخدم اللغة لإنجاز مهام كاملة', icon: '🧳', topics: ['التخطيط لمشروع', 'حل موقف واقعي', 'عرض مشروعك'] },
+    { title: 'مراجعة شاملة', subtitle: 'اربط المهارات والقواعد والمفردات', icon: '🏅', topics: ['مراجعة المفردات', 'مراجعة القواعد', 'فهم وقراءة شاملة'] },
+    { title: 'تحدي الطلاقة', subtitle: 'اختبر قدرتك على استخدام الإسبانية', icon: '🔥', topics: ['تحدي المحادثة', 'تحدي الاستماع والقراءة', 'تقييم نهائي وخطة تالية'] },
+  ].map((unit, index) => ({
+    id: `unit-${index + 1}`,
+    number: String(index + 1).padStart(2, '0'),
+    title: unit.title,
+    subtitle: unit.subtitle,
+    icon: unit.icon,
+    color: ['mint', 'blue', 'purple', 'gold', 'pink'][index % 5],
+    lessons: unit.topics.map((topic, lessonIndex) => {
+      const lessonNumber = index * 3 + lessonIndex + 1
+      const legacyIds = ['es-lesson-1', 'es-lesson-2', 'es-lesson-3', 'es-lesson-4', 'es-lesson-5', 'es-lesson-6', 'es-lesson-7', 'es-lesson-8', 'es-lesson-9']
+      return {
+        id: legacyIds[lessonNumber - 1] || `es-u${String(index + 1).padStart(2, '0')}-l${String(lessonIndex + 1).padStart(2, '0')}`,
+        title: topic,
+        topic: `${topic} باللغة الإسبانية`,
+        description: `تعلّم ${topic} واستخدمها في مواقف واقعية.`,
+        icon: ['📘', '✏️', '🎯'][lessonIndex],
+        unitNumber: index + 1,
+        lessonNumber: lessonIndex + 1,
+        level: index < 10 ? 'A1-A2' : index < 25 ? 'A2-B1' : index < 40 ? 'B1-B2' : 'B2',
+      }
+    }),
+  })),
 ]
+
+const puzzleBank = [
+  { id: 'p1', type: 'choice', level: 'A1', title: 'معنى الكلمة', prompt: 'ما معنى كلمة «Perro»؟', options: ['قطة', 'كلب', 'حصان', 'طائر'], answer: 'كلب', hint: 'حيوان أليف ينبح 🐶', explanation: 'Perro تعني كلب.' },
+  { id: 'p2', type: 'order', level: 'A1', title: 'رتّب الجملة', prompt: 'رتّب الكلمات لتقول: أنا أحب القهوة.', words: ['café', 'Me', 'el', 'gusta'], answer: ['Me', 'gusta', 'el', 'café'], hint: 'ابدأ بـ Me gusta…', explanation: 'Me gusta el café = أنا أحب القهوة.' },
+  { id: 'p3', type: 'choice', level: 'A1', title: 'اختار الترجمة', prompt: 'كيف تقول «صباح الخير»؟', options: ['Buenas noches', 'Buenas tardes', 'Buenos días', 'Hasta luego'], answer: 'Buenos días', hint: 'تُقال في بداية اليوم.', explanation: 'Buenos días تعني صباح الخير.' },
+  { id: 'p4', type: 'fill', level: 'A2', title: 'كمّل الجملة', prompt: 'Yo ___ español todos los días. (أدرس)', options: ['estudio', 'estudias', 'estudia', 'estudian'], answer: 'estudio', hint: 'مع Yo نستخدم صيغة المتكلم.', explanation: 'Yo estudio = أنا أدرس.' },
+  { id: 'p5', type: 'choice', level: 'A2', title: 'خمن الكلمة', prompt: 'شيء نشربه، لونه غالبًا شفاف، بالإسبانية «Agua». ما هو؟', options: ['الخبز', 'الماء', 'الحليب', 'العصير'], answer: 'الماء', hint: 'نحتاجه كل يوم 💧', explanation: 'Agua تعني الماء.' },
+  { id: 'p6', type: 'order', level: 'A2', title: 'رتّب السؤال', prompt: 'رتّب الكلمات لتسأل: أين الحمام؟', words: ['está', '¿Dónde', 'baño', 'el', '?'], answer: ['¿Dónde', 'está', 'el', 'baño', '?'], hint: 'ابدأ بأداة السؤال ¿Dónde.', explanation: '¿Dónde está el baño? = أين الحمام؟' },
+  { id: 'p7', type: 'fill', level: 'B1', title: 'اختار الفعل الصحيح', prompt: 'Ayer nosotros ___ al cine. (ذهبنا)', options: ['vamos', 'iremos', 'fuimos', 'vamos a ir'], answer: 'fuimos', hint: 'Ayer تعني أمس؛ نحتاج الماضي.', explanation: 'Fuimos هي صيغة الماضي من ir مع nosotros.' },
+  { id: 'p8', type: 'choice', level: 'B1', title: 'افهم المعنى', prompt: '«Aunque estaba cansado, siguió trabajando» تعني:', options: ['كان سعيدًا فتوقف عن العمل', 'رغم أنه كان متعبًا، واصل العمل', 'لم يكن يعمل', 'كان متعبًا لأنه عمل'], answer: 'رغم أنه كان متعبًا، واصل العمل', hint: 'Aunque = رغم أن.', explanation: 'الجملة توضح أنه استمر رغم التعب.' },
+  { id: 'p9', type: 'fill', level: 'B2', title: 'تحدي القواعد', prompt: 'Espero que tú ___ pronto. (تأتي)', options: ['vienes', 'vengas', 'vendrás', 'viniste'], answer: 'vengas', hint: 'بعد Espero que نستخدم subjuntivo.', explanation: 'Vengas هي صيغة subjuntivo مع tú.' },
+  { id: 'p10', type: 'choice', level: 'B2', title: 'معنى التعبير', prompt: 'ما أقرب معنى لـ «Sin embargo»؟', options: ['بالإضافة إلى ذلك', 'على الرغم من ذلك', 'على سبيل المثال', 'بالتالي'], answer: 'على الرغم من ذلك', hint: 'تُستخدم للاستدراك وعرض contrast.', explanation: 'Sin embargo تعني مع ذلك / على الرغم من ذلك.' },
+  { id: 'p11', type: 'order', level: 'B1', title: 'كوّن جملة', prompt: 'رتّب الكلمات: إذا كان لدي وقت، سأدرس.', words: ['tiempo,', 'Si', 'estudiaré.', 'tengo'], answer: ['Si', 'tengo', 'tiempo,', 'estudiaré.'], hint: 'ابدأ بـ Si.', explanation: 'Si tengo tiempo, estudiaré. = إذا كان لدي وقت، سأدرس.' },
+  { id: 'p12', type: 'choice', level: 'A2', title: 'تحدي المفردات', prompt: 'ما معنى «A menudo»؟', options: ['نادرًا', 'غدًا', 'غالبًا', 'أبدًا'], answer: 'غالبًا', hint: 'تعبير عن التكرار.', explanation: 'A menudo تعني غالبًا / كثيرًا.' },
+]
+
+function readPuzzleProgress() {
+  try { return JSON.parse(localStorage.getItem('bayyan-spanish-puzzles') || '{"completed":[],"best":0,"dailyDate":"","dailyCompleted":0}') }
+  catch { return { completed: [], best: 0, dailyDate: '', dailyCompleted: 0 } }
+}
 
 const placementQuestionBank = {
   A1: [
@@ -121,7 +187,70 @@ function readPlacementResult() {
   }
 }
 
+function getCairoDate() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Cairo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date())
+}
+
+function readDailyQuestProgress() {
+  const today = getCairoDate()
+  try {
+    const saved = JSON.parse(localStorage.getItem('bayyan-spanish-daily-quests') || 'null')
+    if (saved?.date === today) {
+      return {
+        date: today,
+        lessonsCompleted: Number(saved.lessonsCompleted || 0),
+        xpEarned: Number(saved.xpEarned || 0),
+        correctAnswers: Number(saved.correctAnswers || 0),
+        bonusClaimed: Boolean(saved.bonusClaimed),
+      }
+    }
+  } catch {
+    // Ignore invalid local daily quest data.
+  }
+  return {
+    date: today,
+    lessonsCompleted: 0,
+    xpEarned: 0,
+    correctAnswers: 0,
+    bonusClaimed: false,
+  }
+}
+
 function SpanishCourse() {
+  async function loadLeaderboard() {
+  setActiveNav('leaderboard')
+  setPhase('world')
+  setShowMobileMenu(false)
+  setLeaderboardLoading(true)
+  setLeaderboardError('')
+
+  const { data: { user }, error: userError } =
+    await supabase.auth.getUser()
+
+  if (userError || !user) {
+    setLeaderboardError('سجّل الدخول أولًا لعرض المتصدرين.')
+    setLeaderboardLoading(false)
+    return
+  }
+
+  setCurrentUserId(user.id)
+
+  const { data, error } = await supabase.rpc('get_leaderboard')
+
+  if (error) {
+    console.error('Leaderboard error:', error)
+    setLeaderboardError('تعذر تحميل المتصدرين. حاول مرة أخرى.')
+  } else {
+    setLeaderboard(data || [])
+  }
+
+  setLeaderboardLoading(false)
+}
   const [phase, setPhase] = useState(() =>
     localStorage.getItem('bayyan-spanish-placement-complete') === 'true' ? 'world' : 'placement'
   )
@@ -137,6 +266,9 @@ function SpanishCourse() {
   const [xp, setXp] = useState(() => Number(localStorage.getItem('bayyan-spanish-xp') || 0))
   const [completedLessons, setCompletedLessons] = useState(readCompletedLessons)
   const [streak, setStreak] = useState(0)
+  const [longestStreak, setLongestStreak] = useState(0)
+  const [dailyQuest, setDailyQuest] = useState(readDailyQuestProgress)
+  const [dailyQuestLoaded, setDailyQuestLoaded] = useState(false)
   const [activeLesson, setActiveLesson] = useState(units[0].lessons[0])
   const [lessonVocabulary, setLessonVocabulary] = useState(defaultVocabulary)
   const [questionPool, setQuestionPool] = useState(defaultQuestions)
@@ -164,8 +296,35 @@ function SpanishCourse() {
   const [matchScore, setMatchScore] = useState(0)
   const [matchMessage, setMatchMessage] = useState('')
   const [matchRewarded, setMatchRewarded] = useState(false)
-
   const [showMobileMenu, setShowMobileMenu] = useState(false)
+  const [leaderboard, setLeaderboard] = useState([])
+const [leaderboardLoading, setLeaderboardLoading] = useState(false)
+const [leaderboardError, setLeaderboardError] = useState('')
+const [currentUserId, setCurrentUserId] = useState(null)
+const [walletCoins, setWalletCoins] = useState(0)
+const [storeItems, setStoreItems] = useState([])
+const [ownedItems, setOwnedItems] = useState([])
+const [storeLoading, setStoreLoading] = useState(false)
+const [storeMessage, setStoreMessage] = useState('')
+const [storeCategory, setStoreCategory] = useState('all')
+const [purchasingItem, setPurchasingItem] = useState('')
+const [equippedItems, setEquippedItems] = useState({ theme: '', mascot: '', profile: '' })
+const [equippingItem, setEquippingItem] = useState('')
+
+const [puzzleMode, setPuzzleMode] = useState('all')
+const [puzzleStarted, setPuzzleStarted] = useState(false)
+const [puzzleTimed, setPuzzleTimed] = useState(false)
+const [puzzleIndex, setPuzzleIndex] = useState(0)
+const [puzzleSelected, setPuzzleSelected] = useState('')
+const [puzzleOrdered, setPuzzleOrdered] = useState([])
+const [puzzleFeedback, setPuzzleFeedback] = useState('')
+const [puzzleScore, setPuzzleScore] = useState(0)
+const [puzzleFinished, setPuzzleFinished] = useState(false)
+const [puzzleShowHint, setPuzzleShowHint] = useState(false)
+const [puzzleSeconds, setPuzzleSeconds] = useState(0)
+const [puzzleRunId, setPuzzleRunId] = useState(0)
+const [puzzleProgress, setPuzzleProgress] = useState(readPuzzleProgress)
+
 
   const allLessons = useMemo(() => units.flatMap(unit => unit.lessons), [])
   const completedCount = completedLessons.length
@@ -174,6 +333,78 @@ function SpanishCourse() {
   const currentConversation = conversation[conversationIndex]
   const recommendedUnit = Math.max(1, Math.min(Number(placementResult?.recommendedUnit || 1), units.length))
   const recommendedStartIndex = (recommendedUnit - 1) * 3
+
+  const puzzleQuestions = useMemo(() => {
+    const filtered = puzzleMode === 'all' ? puzzleBank : puzzleMode === 'daily' ? puzzleBank.filter(q => q.level === 'A1' || q.level === 'A2' || q.level === 'B1') : puzzleBank.filter(q => q.type === puzzleMode)
+    return shuffleArray(filtered).slice(0, puzzleMode === 'daily' ? 5 : 8)
+  }, [puzzleMode, puzzleRunId])
+  const currentPuzzle = puzzleQuestions[puzzleIndex]
+
+  useEffect(() => {
+    localStorage.setItem('bayyan-spanish-puzzles', JSON.stringify(puzzleProgress))
+  }, [puzzleProgress])
+
+  useEffect(() => {
+    if (!puzzleTimed || puzzleFinished || activeNav !== 'puzzles') return
+    if (puzzleSeconds <= 0) { setPuzzleFinished(true); setPuzzleFeedback('انتهى الوقت! جرّب مرة أخرى لتحسّن نتيجتك.'); return }
+    const timer = window.setTimeout(() => setPuzzleSeconds(value => value - 1), 1000)
+    return () => window.clearTimeout(timer)
+  }, [puzzleTimed, puzzleFinished, puzzleSeconds, activeNav])
+
+  function startPuzzleSession(mode = 'all', timed = false) {
+    setPuzzleMode(mode)
+    setPuzzleStarted(true)
+    setPuzzleTimed(timed)
+    setPuzzleIndex(0)
+    setPuzzleSelected('')
+    setPuzzleOrdered([])
+    setPuzzleFeedback('')
+    setPuzzleScore(0)
+    setPuzzleFinished(false)
+    setPuzzleShowHint(false)
+    setPuzzleSeconds(timed ? 60 : 0)
+    setPuzzleRunId(value => value + 1)
+    setActiveNav('puzzles')
+    setPhase('world')
+    setShowMobileMenu(false)
+  }
+
+  function answerPuzzle() {
+    if (!currentPuzzle || puzzleFeedback || puzzleFinished) return
+    const correct = currentPuzzle.type === 'order'
+      ? JSON.stringify(puzzleOrdered) === JSON.stringify(currentPuzzle.answer)
+      : puzzleSelected === currentPuzzle.answer
+    if (correct) {
+      setPuzzleScore(value => value + 1)
+      setPuzzleFeedback(`ممتاز! ${currentPuzzle.explanation}`)
+    } else {
+      setPuzzleFeedback(`مش مشكلة! الإجابة الصحيحة: ${Array.isArray(currentPuzzle.answer) ? currentPuzzle.answer.join(' ') : currentPuzzle.answer}. ${currentPuzzle.explanation}`)
+    }
+  }
+
+  function advancePuzzle() {
+    if (puzzleIndex + 1 >= puzzleQuestions.length) {
+      const today = getCairoDate()
+      const finalScore = puzzleScore
+      const dailyCompleted = puzzleProgress.dailyDate === today ? puzzleProgress.dailyCompleted : 0
+      const completed = [...new Set([...(puzzleProgress.completed || []), ...puzzleQuestions.map(q => q.id)])]
+      setPuzzleProgress({ completed, best: Math.max(puzzleProgress.best || 0, finalScore), dailyDate: today, dailyCompleted: dailyCompleted + (puzzleMode === 'daily' ? 1 : 0) })
+      if (finalScore > 0) addXp(finalScore * 5)
+      setPuzzleFinished(true)
+      return
+    }
+    setPuzzleIndex(value => value + 1)
+    setPuzzleSelected('')
+    setPuzzleOrdered([])
+    setPuzzleFeedback('')
+    setPuzzleShowHint(false)
+  }
+
+  function addPuzzleWord(word, index) {
+    if (puzzleFeedback) return
+    setPuzzleOrdered(value => [...value, word])
+  }
+
 
   // Previous units remain available for review. The recommended starting lesson is unlocked,
   // then the learner continues sequentially from that point.
@@ -185,14 +416,331 @@ function SpanishCourse() {
     index < recommendedStartIndex && !completedLessons.includes(lesson.id)
   ) || null
 
-  useEffect(() => {
-    localStorage.setItem('bayyan-spanish-xp', String(xp))
-  }, [xp])
+useEffect(() => {
+  localStorage.setItem('bayyan-spanish-xp', String(xp))
+
+  let active = true
+
+  async function syncXP() {
+    const { data: { user }, error: userError } =
+      await supabase.auth.getUser()
+
+    if (userError || !user || !active) return
+
+    setCurrentUserId(user.id)
+
+    const { error } = await supabase.rpc('sync_my_xp', {
+      p_total_xp: xp,
+    })
+
+    if (error) {
+      console.error('XP sync failed:', error)
+    }
+  }
+
+  syncXP()
+
+  return () => {
+    active = false
+  }
+}, [xp])
 
   useEffect(() => {
     localStorage.setItem('bayyan-spanish-completed-lessons', JSON.stringify(completedLessons))
     localStorage.setItem('bayyan-spanish-lesson-1', completedLessons.includes('es-lesson-1') ? 'done' : 'not-done')
   }, [completedLessons])
+
+  useEffect(() => {
+    let active = true
+
+    async function loadDailyStreak() {
+      const { data: { user }, error: userError } = await supabase.auth.getUser()
+      if (userError || !user || !active) return
+
+      const { data, error } = await supabase
+        .from('student_profiles')
+        .select('daily_streak, longest_streak')
+        .eq('user_id', user.id)
+        .maybeSingle()
+
+      if (error) {
+        console.error('Could not load daily streak:', error)
+        return
+      }
+
+      if (active) {
+        setStreak(data?.daily_streak || 0)
+        setLongestStreak(data?.longest_streak || 0)
+      }
+    }
+
+    loadDailyStreak()
+    return () => { active = false }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+
+    async function loadDailyQuests() {
+      const { data: { user }, error: userError } = await supabase.auth.getUser()
+      if (userError || !user || !active) {
+        setDailyQuestLoaded(true)
+        return
+      }
+
+      const today = getCairoDate()
+      const { data, error } = await supabase
+        .from('daily_quest_progress')
+        .select('lessons_completed, xp_earned, correct_answers, bonus_claimed')
+        .eq('user_id', user.id)
+        .eq('quest_date', today)
+        .maybeSingle()
+
+      if (error) {
+        console.error('Daily quests load failed:', error)
+      } else if (data && active) {
+        setDailyQuest({
+          date: today,
+          lessonsCompleted: data.lessons_completed || 0,
+          xpEarned: data.xp_earned || 0,
+          correctAnswers: data.correct_answers || 0,
+          bonusClaimed: Boolean(data.bonus_claimed),
+        })
+      } else if (active) {
+        setDailyQuest(current => current.date === today ? current : readDailyQuestProgress())
+      }
+
+      if (active) setDailyQuestLoaded(true)
+    }
+
+    loadDailyQuests()
+    return () => { active = false }
+  }, [])
+
+  useEffect(() => {
+    localStorage.setItem('bayyan-spanish-daily-quests', JSON.stringify(dailyQuest))
+    if (!dailyQuestLoaded) return
+
+    let active = true
+    async function saveDailyQuests() {
+      const { data: { user }, error: userError } = await supabase.auth.getUser()
+      if (userError || !user || !active) return
+
+      const { error } = await supabase
+        .from('daily_quest_progress')
+        .upsert({
+          user_id: user.id,
+          quest_date: dailyQuest.date,
+          lessons_completed: dailyQuest.lessonsCompleted,
+          xp_earned: dailyQuest.xpEarned,
+          correct_answers: dailyQuest.correctAnswers,
+          bonus_claimed: dailyQuest.bonusClaimed,
+        }, { onConflict: 'user_id,quest_date' })
+
+      if (error) console.error('Daily quests save failed:', error)
+    }
+
+    saveDailyQuests()
+    return () => { active = false }
+  }, [dailyQuest, dailyQuestLoaded])
+
+  useEffect(() => {
+    let active = true
+    async function loadEquippedCosmetics() {
+      const { data: { user }, error: authError } = await supabase.auth.getUser()
+      if (authError || !user) return
+      const { data, error } = await supabase.from('student_profiles')
+        .select('equipped_theme,equipped_mascot,equipped_profile')
+        .eq('user_id', user.id).maybeSingle()
+      if (error) {
+        console.error('Could not load equipped cosmetics:', error)
+        return
+      }
+      if (active) setEquippedItems({
+        theme: data?.equipped_theme || '',
+        mascot: data?.equipped_mascot || '',
+        profile: data?.equipped_profile || '',
+      })
+    }
+    loadEquippedCosmetics()
+    return () => { active = false }
+  }, [])
+
+  useEffect(() => {
+    if (activeNav !== 'store') return
+    let active = true
+
+    async function loadStore() {
+      setStoreLoading(true)
+      setStoreMessage('')
+      const { data: { user }, error: authError } = await supabase.auth.getUser()
+      if (authError || !user) {
+        if (active) {
+          setStoreMessage('سجّل الدخول أو ادخل كضيف لفتح المتجر.')
+          setStoreLoading(false)
+        }
+        return
+      }
+
+      const [walletResult, itemsResult, inventoryResult, profileResult] = await Promise.all([
+        supabase.from('student_wallets').select('coins').eq('user_id', user.id).maybeSingle(),
+        supabase.from('store_items').select('item_key,name,description,category,price,icon').eq('active', true).order('price'),
+        supabase.from('student_inventory').select('item_key').eq('user_id', user.id),
+        supabase.from('student_profiles').select('equipped_theme,equipped_mascot,equipped_profile').eq('user_id', user.id).maybeSingle(),
+      ])
+
+      if (!active) return
+      const loadError = walletResult.error || itemsResult.error || inventoryResult.error || profileResult.error
+      if (loadError) {
+        console.error('Store load failed:', loadError)
+        setStoreMessage('تعذر تحميل المتجر. تأكد من تشغيل SQL الخاص بالمتجر.')
+      } else {
+        setWalletCoins(walletResult.data?.coins || 0)
+        setStoreItems(itemsResult.data || [])
+        setOwnedItems((inventoryResult.data || []).map(item => item.item_key))
+        setEquippedItems({
+          theme: profileResult.data?.equipped_theme || '',
+          mascot: profileResult.data?.equipped_mascot || '',
+          profile: profileResult.data?.equipped_profile || '',
+        })
+      }
+      setStoreLoading(false)
+    }
+
+    loadStore()
+    return () => { active = false }
+  }, [activeNav])
+
+  async function buyStoreItem(item) {
+    if (!item || purchasingItem) return
+    setPurchasingItem(item.item_key)
+    setStoreMessage('')
+    const { data, error } = await supabase.rpc('purchase_store_item', {
+      p_item_key: item.item_key,
+    })
+
+    if (error) {
+      console.error('Store purchase failed:', error)
+      const message = error.message || ''
+      setStoreMessage(
+        message.includes('Not enough coins')
+          ? 'رصيدك من العملات مش كفاية لشراء العنصر ده.'
+          : message.includes('already own')
+            ? 'أنت تمتلك العنصر ده بالفعل.'
+            : 'حصلت مشكلة أثناء الشراء. جرّب مرة تانية.'
+      )
+    } else {
+      const result = Array.isArray(data) ? data[0] : data
+      setWalletCoins(result?.coins_balance ?? Math.max(0, walletCoins - item.price))
+      setOwnedItems(current => current.includes(item.item_key) ? current : [...current, item.item_key])
+      setStoreMessage(`مبروك! اشتريت ${item.name} بنجاح 🎉`)
+    }
+    setPurchasingItem('')
+  }
+
+  async function equipStoreItem(item) {
+    if (!item || !ownedItems.includes(item.item_key) || equippingItem) return
+    const column = item.category === 'themes' ? 'equipped_theme'
+      : item.category === 'mascots' ? 'equipped_mascot'
+      : item.category === 'profile' ? 'equipped_profile' : null
+    const stateKey = item.category === 'themes' ? 'theme'
+      : item.category === 'mascots' ? 'mascot' : 'profile'
+    if (!column) return
+    setEquippingItem(item.item_key)
+    setStoreMessage('')
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    if (authError || !user) {
+      setStoreMessage('سجّل الدخول لتفعيل العنصر.')
+      setEquippingItem('')
+      return
+    }
+    const { error } = await supabase.from('student_profiles')
+      .update({ [column]: item.item_key })
+      .eq('user_id', user.id)
+    if (error) {
+      console.error('Equip store item failed:', error)
+      setStoreMessage('تعذر تفعيل العنصر. تأكد من تشغيل تحديث قاعدة البيانات.')
+    } else {
+      setEquippedItems(current => ({ ...current, [stateKey]: item.item_key }))
+      setStoreMessage(`تم تفعيل ${item.name} بنجاح ✨`)
+    }
+    setEquippingItem('')
+  }
+
+  function renderStore() {
+    const categories = [
+      { key: 'all', label: 'الكل' },
+      { key: 'themes', label: '🎨 الثيمات' },
+      { key: 'mascots', label: '🦊 الشخصيات' },
+      { key: 'profile', label: '✨ الملف الشخصي' },
+    ]
+    const visibleItems = storeItems.filter(item =>
+      storeCategory === 'all' || item.category === storeCategory
+    )
+
+    return (
+      <section className="sp-store-page">
+        <div className="sp-store-hero">
+          <div>
+            <span className="sp-kicker">BAYYAN REWARDS</span>
+            <h1>متجر بَيِّن 🛍️</h1>
+            <p>حوّل إنجازاتك إلى لمسات مميزة في رحلتك التعليمية.</p>
+          </div>
+          <div className="sp-store-wallet">
+            <span>🪙</span>
+            <div><small>رصيدك الحالي</small><strong>{walletCoins} Coins</strong></div>
+          </div>
+        </div>
+
+        <div className="sp-store-intro">
+          <span>🎁</span>
+          <div><strong>كل درس مكتمل = 10 Coins</strong><small>اجمع العملات بالتعلم واستخدمها لفتح مكافآت جديدة.</small></div>
+        </div>
+
+        <div className="sp-store-categories">
+          {categories.map(category => (
+            <button key={category.key}
+              className={storeCategory === category.key ? 'active' : ''}
+              onClick={() => setStoreCategory(category.key)}>
+              {category.label}
+            </button>
+          ))}
+        </div>
+
+        {storeMessage && <p className="sp-store-message" role="status">{storeMessage}</p>}
+        {storeLoading ? (
+          <div className="sp-store-empty"><div>⏳</div><h2>بنجهز المتجر...</h2></div>
+        ) : visibleItems.length === 0 ? (
+          <div className="sp-store-empty"><div>🎁</div><h2>مفيش عناصر في القسم ده حاليًا</h2></div>
+        ) : (
+          <div className="sp-store-grid">
+            {visibleItems.map(item => {
+              const owned = ownedItems.includes(item.item_key)
+              const busy = purchasingItem === item.item_key
+              const affordable = walletCoins >= item.price
+              return (
+                <article className={`sp-store-item ${owned ? 'owned' : ''}`} key={item.item_key}>
+                  <div className="sp-store-item-art"><span>{item.icon}</span>{owned && <b>{equippedItems[item.category === 'themes' ? 'theme' : item.category === 'mascots' ? 'mascot' : 'profile'] === item.item_key ? 'مفعّل ✓' : 'مملوك ✓'}</b>}</div>
+                  <div className="sp-store-item-copy">
+                    <small>{item.category === 'themes' ? 'ثيم' : item.category === 'mascots' ? 'شخصية' : 'ملف شخصي'}</small>
+                    <h3>{item.name}</h3><p>{item.description}</p>
+                  </div>
+                  <div className="sp-store-item-footer">
+                    <strong>🪙 {item.price}</strong>
+                    <button className="sp-button sp-button-primary"
+                      disabled={busy || Boolean(purchasingItem) || Boolean(equippingItem) || (!owned && !affordable)}
+                      onClick={() => owned ? equipStoreItem(item) : buyStoreItem(item)}>
+                      {busy ? 'جاري الشراء...' : equippingItem === item.item_key ? 'جاري التفعيل...' : owned ? (equippedItems[item.category === 'themes' ? 'theme' : item.category === 'mascots' ? 'mascot' : 'profile'] === item.item_key ? 'مفعّل ✓' : 'تفعيل') : affordable ? 'شراء' : 'عملات غير كافية'}
+                    </button>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        )}
+      </section>
+    )
+  }
 
   function speak(text) {
     if (!('speechSynthesis' in window)) {
@@ -206,17 +754,32 @@ function SpanishCourse() {
     window.speechSynthesis.speak(utterance)
   }
 
-  function awardCorrectAnswer() {
-    setXp(current => current + 10)
-    setStreak(current => {
-      const next = current + 1
-      if (next % 3 === 0) setXp(old => old + 5)
-      return next
+  function addXp(amount) {
+    setXp(current => current + amount)
+    setDailyQuest(current => {
+      const today = getCairoDate()
+      const base = current.date === today ? current : readDailyQuestProgress()
+      return { ...base, xpEarned: base.xpEarned + amount }
     })
   }
 
-  function resetStreak() {
-    setStreak(0)
+  function awardCorrectAnswer() {
+    addXp(10)
+    setDailyQuest(current => {
+      const today = getCairoDate()
+      const base = current.date === today ? current : readDailyQuestProgress()
+      return { ...base, correctAnswers: base.correctAnswers + 1 }
+    })
+  }
+
+  function claimDailyBonus() {
+    const allDone = dailyQuest.lessonsCompleted >= 1 &&
+      dailyQuest.xpEarned >= 50 &&
+      dailyQuest.correctAnswers >= 3
+
+    if (!allDone || dailyQuest.bonusClaimed) return
+    setDailyQuest(current => ({ ...current, bonusClaimed: true }))
+    addXp(30)
   }
 
   function resetLessonActivities() {
@@ -232,7 +795,6 @@ function SpanishCourse() {
     setConversationIndex(0)
     setConversationRewarded(false)
     setLessonRewarded(false)
-    setStreak(0)
   }
 
   async function generateNewLesson(topicOverride) {
@@ -246,7 +808,13 @@ function SpanishCourse() {
     setAiMessage('جاري إعداد مغامرتك الإسبانية...')
     try {
       const { data, error } = await supabase.functions.invoke('bayyan-ai', {
-        body: { mode: 'lesson', topic, language: 'Spanish' },
+        body: {
+          mode: 'lesson', topic, language: 'Spanish',
+          estimatedLevel: placementResult?.estimatedLevel || 'A1',
+          unitNumber: activeLesson?.unitNumber || 1,
+          lessonNumber: activeLesson?.lessonNumber || 1,
+          learningPathSize: 50,
+        },
       })
       if (error) throw error
 
@@ -328,7 +896,8 @@ function SpanishCourse() {
       if (byLevel.B1.correct >= 1 && byLevel.A2.correct >= 1 && accuracy >= 60) estimatedLevel = 'B1'
       if (byLevel.B2.correct >= 2 && byLevel.B1.correct >= 1 && accuracy >= 75) estimatedLevel = 'B2'
 
-      const unitByLevel = { A1: 1, A2: 2, B1: 3, B2: 3 }
+      // A practical starting point within this 50-unit learning path; this is an estimate, not an official CEFR certification.
+      const unitByLevel = { A1: 1, A2: 11, B1: 26, B2: 36 }
       const result = {
         estimatedLevel,
         recommendedUnit: Math.min(unitByLevel[estimatedLevel], units.length),
@@ -427,7 +996,7 @@ function SpanishCourse() {
   function startCustomLesson() {
     if (aiLoading) return
     if (!nextUnlockedLesson) {
-      setAiMessage('🎉 أكملت كل الدروس! أحسنت يا بطل.')
+      setAiMessage('🎉 أكملت كل دروس المسار المكوّن من 50 وحدة! أحسنت يا بطل.')
       return
     }
     const topic = aiTopic.trim()
@@ -475,7 +1044,6 @@ function SpanishCourse() {
       awardCorrectAnswer()
     } else {
       setFeedback('wrong')
-      resetStreak()
     }
   }
 
@@ -502,18 +1070,17 @@ function SpanishCourse() {
     setAvailableWords(current => [...current, word])
   }
 
-  function checkSentence() {
-    if (feedback) return
-    const isCorrect = selectedWords.length === correctSentence.length &&
-      selectedWords.every((word, index) => word === correctSentence[index])
-    if (isCorrect) {
-      setFeedback('correct')
-      awardCorrectAnswer()
-    } else {
-      setFeedback('wrong')
-      resetStreak()
-    }
+function checkSentence() {
+  const userSentence = selectedWords.join(' ').trim()
+  const expectedSentence = correctSentence.join(' ').trim()
+
+  if (userSentence === expectedSentence) {
+    setFeedback('correct')
+    awardCorrectAnswer()
+  } else {
+    setFeedback('wrong')
   }
+}
 
   function nextFromBuilder() {
     if (feedback !== 'correct') return
@@ -522,15 +1089,42 @@ function SpanishCourse() {
     setPhase('conversation')
   }
 
-  function finishLesson() {
+  async function finishLesson() {
     const alreadyCompleted = completedLessons.includes(activeLesson.id)
     if (!alreadyCompleted) {
       setCompletedLessons(current => current.includes(activeLesson.id) ? current : [...current, activeLesson.id])
+      const { data: coinData, error: coinError } = await supabase.rpc('claim_lesson_coins', {
+        p_lesson_id: activeLesson.id,
+      })
+      if (coinError) {
+        console.error('Lesson coin reward failed:', coinError)
+      } else {
+        const coinResult = Array.isArray(coinData) ? coinData[0] : coinData
+        if (coinResult) setWalletCoins(coinResult.coins_balance || 0)
+      }
+      setDailyQuest(current => {
+        const today = getCairoDate()
+        const base = current.date === today ? current : readDailyQuestProgress()
+        return { ...base, lessonsCompleted: base.lessonsCompleted + 1 }
+      })
     }
     if (!lessonRewarded && !alreadyCompleted) {
-      setXp(current => current + 25)
+      addXp(25)
       setLessonRewarded(true)
     }
+
+    const { data, error } = await supabase.rpc('record_daily_study')
+    if (error) {
+      console.error('Daily streak update failed:', error)
+      setAiMessage('تم إنهاء الدرس، لكن تعذر تحديث سلسلة الأيام. حاول تحديث الصفحة.')
+    } else {
+      const stats = Array.isArray(data) ? data[0] : data
+      if (stats) {
+        setStreak(stats.current_streak || 0)
+        setLongestStreak(stats.best_streak || 0)
+      }
+    }
+
     setPhase('result')
   }
 
@@ -540,7 +1134,7 @@ function SpanishCourse() {
       return
     }
     if (!conversationRewarded) {
-      setXp(current => current + 15)
+      addXp(15)
       setConversationRewarded(true)
     }
     finishLesson()
@@ -557,7 +1151,6 @@ function SpanishCourse() {
     setConversationIndex(0)
     setConversationRewarded(false)
     setLessonRewarded(false)
-    setStreak(0)
     setActiveNav('learn')
   }
 
@@ -645,7 +1238,6 @@ function SpanishCourse() {
       </div>
     )
   }
-
 
   function shuffleMatchItems(items) {
     const copy = [...items]
@@ -920,7 +1512,8 @@ function SpanishCourse() {
           <div className="sp-result-stats">
             <div><span>⭐</span><strong>{xp}</strong><small>إجمالي XP</small></div>
             <div><span>📚</span><strong>{completedLessons.length}</strong><small>دروس مكتملة</small></div>
-            <div><span>🔥</span><strong>{streak}</strong><small>التتابع الحالي</small></div>
+            <div><span>🔥</span><strong>{streak}</strong><small>أيام متتالية</small></div>
+            <div><span>🏆</span><strong>{longestStreak}</strong><small>أفضل سلسلة</small></div>
           </div>
           <div className="sp-result-next">{nextUnlockedLesson
             ? `الدرس التالي جاهز: ${nextUnlockedLesson.title} 🔓` : 'يا بطل! أكملت كل وحدات المسار 🎉'}</div>
@@ -935,14 +1528,14 @@ function SpanishCourse() {
   }
 
   return (
-    <div className="spanish-course sp-app" dir="rtl">
+    <div className={`spanish-course sp-app ${equippedItems.theme === 'theme-ocean' ? 'sp-theme-ocean' : equippedItems.theme === 'theme-sunset' ? 'sp-theme-sunset' : equippedItems.theme === 'theme-lavender' ? 'sp-theme-lavender' : ''}`} dir="rtl">
       <header className="sp-topbar">
         <button className="sp-mobile-menu" onClick={() => setShowMobileMenu(value => !value)} aria-label="فتح القائمة">☰</button>
         <a href="/" className="sp-brand"><span className="sp-brand-mark">ب</span><span><strong>BAYYAN</strong><small>لغتك عالمك</small></span></a>
         <div className="sp-course-label"><span>🇪🇸</span><strong>الإسبانية</strong><small>المستوى {placementResult?.estimatedLevel || 'المبتدئ'}</small></div>
         <div className="sp-top-stats">
           <div className="sp-top-stat streak"><span>🔥</span><strong>{streak}</strong></div>
-          <div className="sp-top-stat gems"><span>💎</span><strong>{Math.floor(xp / 10)}</strong></div>
+          <div className="sp-top-stat gems"><span>🪙</span><strong>{walletCoins}</strong></div>
           <div className="sp-top-stat xp"><span>⭐</span><strong>{xp} XP</strong></div>
         </div>
         <a href="/" className="sp-home-link">الرئيسية</a>
@@ -954,17 +1547,234 @@ function SpanishCourse() {
           <button className={`sp-nav-item ${activeNav === 'learn' ? 'active' : ''}`}
             onClick={() => { setPhase('world'); setActiveNav('learn'); setShowMobileMenu(false) }}><span>🧭</span> تعلم</button>
           <button className={`sp-nav-item ${activeNav === 'matches' ? 'active' : ''}`} onClick={startMatches}><span>⚔️</span> المباريات</button>
-          <button className="sp-nav-item" onClick={() => setAiMessage('قريبًا: ألغاز يومية جديدة!')}><span>🧩</span> الألغاز اليومية</button>
-          <button className="sp-nav-item" onClick={() => setAiMessage('قريبًا: لوحة المتصدرين!')}><span>🏆</span> المتصدرون</button>
-          <button className="sp-nav-item" onClick={() => setAiMessage('قريبًا: مهام أسبوعية ومكافآت!')}><span>🎯</span> المهام</button>
-          <button className="sp-nav-item" onClick={() => setAiMessage('قريبًا: متجر BAYYAN!')}><span>🛍️</span> المتجر</button>
+          <button className={`sp-nav-item ${activeNav === 'puzzles' ? 'active' : ''}`} onClick={() => startPuzzleSession('all', false)}><span>🧩</span> الألغاز اليومية</button>
+          <button
+            className={`sp-nav-item ${activeNav === 'leaderboard' ? 'active' : ''}`}
+            onClick={loadLeaderboard}
+          >
+            <span>🏆</span> المتصدرون
+          </button>
+          <button
+            className={`sp-nav-item ${activeNav === 'tasks' ? 'active' : ''}`}
+            onClick={() => { setActiveNav('tasks'); setPhase('world'); setShowMobileMenu(false) }}
+          ><span>🎯</span> المهام</button>
+          <button
+            className={`sp-nav-item ${activeNav === 'store' ? 'active' : ''}`}
+            onClick={() => { setActiveNav('store'); setShowMobileMenu(false) }}
+          >
+            <span>🛍️</span> المتجر
+          </button>
           <div className="sp-sidebar-divider" /><div className="sp-sidebar-heading">حسابك</div>
-          <button className="sp-nav-item" onClick={() => setAiMessage('ملفك الشخصي قيد التطوير.')}><span>👤</span> الملف الشخصي</button>
-          <div className="sp-sidebar-promo"><div>🦊</div><strong>واصل رحلتك!</strong><p>كل يوم تتعلم فيه، أنت أقرب لهدفك.</p></div>
+          <button
+            className={`sp-nav-item ${activeNav === 'profile' ? 'active' : ''}`}
+            onClick={() => { setActiveNav('profile'); setPhase('world'); setShowMobileMenu(false) }}
+          ><span>👤</span> ملفي وإنجازاتي</button>
+          <div className={`sp-sidebar-promo ${equippedItems.profile ? `sp-profile-${equippedItems.profile.replace('profile-', '')}` : ''}`}><div>{equippedItems.mascot === 'mascot-owl' ? '🦉' : '🦊'}{equippedItems.profile === 'profile-crown' ? ' 👑' : equippedItems.profile === 'profile-sparkle' ? ' ✨' : ''}</div><strong>واصل رحلتك!</strong><p>كل يوم تتعلم فيه، أنت أقرب لهدفك.</p></div>
         </aside>
 
         <main className="sp-main">
-          {activeNav === 'matches' ? renderMatchesPage() : phase === 'world' ? (
+          {activeNav === 'matches' ? renderMatchesPage() : activeNav === 'puzzles' ? (
+            <section className="sp-puzzles-page">
+              <div className="sp-puzzles-hero">
+                <div><span className="sp-kicker">BAYYAN BRAIN GAMES</span><h1>وقت الألغاز! 🧩</h1><p>درّب ذاكرتك وطوّر الإسبانية باللعب، واجمع 5 XP عن كل إجابة صحيحة.</p></div>
+                <div className="sp-puzzle-hero-stats"><div><strong>{puzzleProgress.completed?.length || 0}</strong><small>ألغاز تم حلها</small></div><div><strong>{puzzleProgress.best || 0}</strong><small>أفضل نتيجة</small></div><div><strong>{xp}</strong><small>إجمالي XP</small></div></div>
+              </div>
+              {!puzzleStarted ? (
+                <div className="sp-puzzle-mode-grid">
+                  <button className="sp-puzzle-mode-card" onClick={() => startPuzzleSession('all', false)}><span>🧩</span><strong>جولة متنوعة</strong><small>8 ألغاز من كل الأنواع</small><b>ابدأ اللعب ←</b></button>
+                  <button className="sp-puzzle-mode-card" onClick={() => startPuzzleSession('daily', false)}><span>📅</span><strong>تحدي اليوم</strong><small>5 ألغاز مختارة لمستويات مختلفة</small><b>ابدأ التحدي ←</b></button>
+                  <button className="sp-puzzle-mode-card" onClick={() => startPuzzleSession('order', false)}><span>🔤</span><strong>ترتيب الجمل</strong><small>كوّن جمل إسبانية صحيحة</small><b>ابدأ التحدي ←</b></button>
+                  <button className="sp-puzzle-mode-card" onClick={() => startPuzzleSession('fill', false)}><span>✍️</span><strong>أكمل الجملة</strong><small>اختار الكلمة الناقصة</small><b>ابدأ التحدي ←</b></button>
+                  <button className="sp-puzzle-mode-card" onClick={() => startPuzzleSession('choice', false)}><span>🎯</span><strong>خمن المعنى</strong><small>مفردات وترجمة وفهم</small><b>ابدأ التحدي ←</b></button>
+                  <button className="sp-puzzle-mode-card sp-puzzle-timed" onClick={() => startPuzzleSession('all', true)}><span>⚡</span><strong>تحدي السرعة</strong><small>حل أكبر عدد خلال 60 ثانية</small><b>ابدأ التحدي ←</b></button>
+                </div>
+              ) : puzzleFinished ? (
+                <div className="sp-puzzle-result"><div className="sp-puzzle-result-icon">{puzzleScore >= puzzleQuestions.length * .7 ? '🏆' : '💪'}</div><span className="sp-kicker">ROUND COMPLETE</span><h2>{puzzleTimed && puzzleSeconds <= 0 ? 'انتهى الوقت!' : 'أحسنت يا بطل!'}</h2><div className="sp-puzzle-score">{puzzleScore} <small>/ {puzzleQuestions.length}</small></div><p>جمعت {puzzleScore * 5} XP في الجولة دي.</p><div className="sp-puzzle-result-actions"><button className="sp-button sp-button-primary" onClick={() => startPuzzleSession(puzzleMode, puzzleTimed)}>العب مرة تانية</button><button className="sp-button sp-button-ghost" onClick={() => { setPuzzleFinished(false); setPuzzleStarted(false); setPuzzleScore(0); setPuzzleFeedback(''); setPuzzleIndex(0) }}>كل الألعاب</button></div></div>
+              ) : currentPuzzle ? (
+                <div className="sp-puzzle-play-card">
+                  <div className="sp-puzzle-play-top"><button className="sp-back-map" onClick={() => { setPuzzleFinished(false); setPuzzleStarted(false); setPuzzleFeedback(''); setPuzzleScore(0); setPuzzleIndex(0) }}>← كل الألغاز</button><span>{puzzleIndex + 1} / {puzzleQuestions.length}</span>{puzzleTimed && <strong className={puzzleSeconds <= 15 ? 'urgent' : ''}>⏱️ {puzzleSeconds}s</strong>}</div>
+                  <div className="sp-puzzle-progress"><i style={{ width: `${((puzzleIndex + 1) / puzzleQuestions.length) * 100}%` }} /></div>
+                  <div className="sp-puzzle-type"><span>{currentPuzzle.type === 'order' ? '🔤' : currentPuzzle.type === 'fill' ? '✍️' : '🧠'}</span>{currentPuzzle.title}<small>{currentPuzzle.level}</small></div>
+                  <h2>{currentPuzzle.prompt}</h2>
+                  {currentPuzzle.type === 'order' ? (
+                    <><div className="sp-puzzle-answer-zone">{puzzleOrdered.length ? puzzleOrdered.map((word, index) => <button key={`${word}-${index}`} disabled={Boolean(puzzleFeedback)} onClick={() => setPuzzleOrdered(items => items.filter((_, i) => i !== index))}>{word} ×</button>) : <span>اضغط الكلمات بالترتيب الصحيح</span>}</div><div className="sp-puzzle-word-bank">{currentPuzzle.words.filter((word, index) => puzzleOrdered.filter(item => item === word).length < currentPuzzle.words.slice(0, index + 1).filter(item => item === word).length).map((word, index) => <button key={`${word}-${index}`} disabled={Boolean(puzzleFeedback)} onClick={() => addPuzzleWord(word, index)}>{word}</button>)}</div></>
+                  ) : (
+                    <div className="sp-puzzle-options">{currentPuzzle.options.map(option => <button key={option} className={puzzleSelected === option ? 'selected' : ''} disabled={Boolean(puzzleFeedback)} onClick={() => setPuzzleSelected(option)}>{option}</button>)}</div>
+                  )}
+                  {!puzzleFeedback && <button className="sp-puzzle-hint" onClick={() => setPuzzleShowHint(value => !value)}>💡 {puzzleShowHint ? currentPuzzle.hint : 'اعرض تلميحًا'}</button>}
+                  {puzzleFeedback && <div className={`sp-puzzle-feedback ${puzzleFeedback.startsWith('ممتاز') ? 'correct' : 'incorrect'}`}>{puzzleFeedback}</div>}
+                  <div className="sp-puzzle-actions">{!puzzleFeedback ? <button className="sp-button sp-button-primary" disabled={currentPuzzle.type === 'order' ? puzzleOrdered.length !== currentPuzzle.answer.length : !puzzleSelected} onClick={answerPuzzle}>تحقق من الإجابة</button> : <button className="sp-button sp-button-primary" onClick={advancePuzzle}>{puzzleIndex + 1 === puzzleQuestions.length ? 'عرض النتيجة' : 'السؤال التالي ←'}</button>}</div>
+                </div>
+              ) : null}
+            </section>
+          ) : activeNav === 'profile' ? (
+            <section className="sp-profile-page">
+              <div className="sp-profile-hero">
+                <div className="sp-profile-avatar-wrap">
+                  <div className="sp-profile-avatar">{equippedItems.mascot === 'mascot-owl' ? '🦉' : equippedItems.mascot === 'mascot-fox' ? '🦊' : '👤'}</div>
+                  {equippedItems.profile && <span className="sp-profile-avatar-effect">{equippedItems.profile === 'profile-crown' ? '👑' : '✨'}</span>}
+                </div>
+                <div className="sp-profile-hero-copy">
+                  <span className="sp-kicker">BAYYAN LEARNER PROFILE</span>
+                  <h1>رحلتك تستحق الاحتفال! 🎉</h1>
+                  <p>كل درس بتكمله بيقرّبك خطوة من الطلاقة.</p>
+                  <span className="sp-profile-level">المستوى {Math.floor(xp / 100) + 1} · {xp % 100}/100 XP للمستوى التالي</span>
+                </div>
+                <button className="sp-button sp-button-ghost" onClick={() => setActiveNav('learn')}>← العودة للتعلم</button>
+              </div>
+
+              <div className="sp-profile-stats-grid">
+                <article className="sp-profile-stat"><span>⭐</span><strong>{xp.toLocaleString('ar-EG')}</strong><small>إجمالي XP</small></article>
+                <article className="sp-profile-stat"><span>📚</span><strong>{completedCount}</strong><small>دروس مكتملة</small></article>
+                <article className="sp-profile-stat"><span>🔥</span><strong>{streak}</strong><small>أيام متتالية</small></article>
+                <article className="sp-profile-stat"><span>🏅</span><strong>{overallProgress}%</strong><small>إنجاز المسار</small></article>
+              </div>
+
+              <div className="sp-profile-content-grid">
+                <section className="sp-profile-panel sp-profile-progress-panel">
+                  <div className="sp-profile-section-heading"><div><span>📈</span><h2>تقدمك في الإسبانية</h2></div><strong>{overallProgress}%</strong></div>
+                  <div className="sp-progress-track"><span style={{ width: `${overallProgress}%` }} /></div>
+                  <p>أكملت {completedCount} من {allLessons.length} درسًا في رحلتك.</p>
+                  <div className="sp-profile-milestones">
+                    <div><strong>{streak}</strong><small>التتابع الحالي</small></div>
+                    <div><strong>{longestStreak}</strong><small>أطول تتابع</small></div>
+                    <div><strong>{walletCoins}</strong><small>عملاتك</small></div>
+                  </div>
+                </section>
+                <section className="sp-profile-panel">
+                  <div className="sp-profile-section-heading"><div><span>🎨</span><h2>مظهرك الحالي</h2></div></div>
+                  <div className="sp-profile-cosmetics">
+                    <div><span>{equippedItems.mascot === 'mascot-owl' ? '🦉' : equippedItems.mascot === 'mascot-fox' ? '🦊' : '🙂'}</span><small>الشخصية</small><strong>{equippedItems.mascot ? 'مفعّلة' : 'الافتراضية'}</strong></div>
+                    <div><span>🎨</span><small>الثيم</small><strong>{equippedItems.theme ? 'مفعّل' : 'الافتراضي'}</strong></div>
+                    <div><span>{equippedItems.profile === 'profile-crown' ? '👑' : equippedItems.profile === 'profile-sparkle' ? '✨' : '🪪'}</span><small>إطار البروفايل</small><strong>{equippedItems.profile ? 'مفعّل' : 'الافتراضي'}</strong></div>
+                  </div>
+                  <button className="sp-button sp-button-primary" onClick={() => setActiveNav('store')}>افتح المتجر 🛍️</button>
+                </section>
+              </div>
+
+              <section className="sp-profile-panel sp-achievements-panel">
+                <div className="sp-profile-section-heading"><div><span>🏆</span><h2>كؤوس وإنجازاتك</h2></div><small>تُفتح تلقائيًا مع تقدمك</small></div>
+                <div className="sp-achievements-grid">
+                  {[
+                    { id: 'first-step', icon: '🌱', title: 'أول خطوة', detail: 'أكمل أول درس', unlocked: completedCount >= 1 },
+                    { id: 'five-lessons', icon: '📚', title: 'قارئ نهم', detail: 'أكمل 5 دروس', unlocked: completedCount >= 5 },
+                    { id: 'ten-lessons', icon: '🎓', title: 'طالب مجتهد', detail: 'أكمل 10 دروس', unlocked: completedCount >= 10 },
+                    { id: 'fifty-lessons', icon: '🧠', title: 'نصف الطريق', detail: 'أكمل 50 درسًا', unlocked: completedCount >= 50 },
+                    { id: 'hundred-xp', icon: '⭐', title: 'جامع النجوم', detail: 'اجمع 100 XP', unlocked: xp >= 100 },
+                    { id: 'five-hundred-xp', icon: '💫', title: 'نجم BAYYAN', detail: 'اجمع 500 XP', unlocked: xp >= 500 },
+                    { id: 'streak-three', icon: '🔥', title: 'بداية عادة', detail: 'حافظ على 3 أيام متتالية', unlocked: longestStreak >= 3 },
+                    { id: 'streak-seven', icon: '🚀', title: 'أسبوع من التميز', detail: 'حافظ على 7 أيام متتالية', unlocked: longestStreak >= 7 },
+                    { id: 'path-complete', icon: '👑', title: 'أسطورة اللغات', detail: 'أكمل كل دروس المسار', unlocked: completedCount >= allLessons.length },
+                  ].map(badge => (
+                    <article className={`sp-achievement ${badge.unlocked ? 'unlocked' : 'locked'}`} key={badge.id}>
+                      <div className="sp-achievement-icon">{badge.unlocked ? badge.icon : '🔒'}</div>
+                      <div><strong>{badge.title}</strong><small>{badge.detail}</small></div>
+                      <span>{badge.unlocked ? 'تم الفتح ✓' : 'مقفولة'}</span>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            </section>
+          ) : activeNav === 'tasks' ? (
+            <section className="sp-tasks-page">
+              <div className="sp-tasks-hero">
+                <span>🎯 BAYYAN DAILY CHALLENGES</span>
+                <h1>مهامك اليومية</h1>
+                <p>أنجز التحديات واجمع المكافآت وحافظ على حماسك كل يوم.</p>
+                <div className="sp-tasks-summary">
+                  <strong>{dailyQuest.lessonsCompleted >= 1 ? '1' : '0'}/1</strong><small>درس مكتمل</small>
+                  <strong>{dailyQuest.xpEarned}/50</strong><small>XP مجمعة</small>
+                  <strong>{dailyQuest.correctAnswers}/3</strong><small>إجابات صحيحة</small>
+                </div>
+              </div>
+              <div className="sp-panel-card sp-daily-card sp-tasks-card">
+                <div className="sp-panel-title">
+                  <h3>🎯 تحديات اليوم</h3>
+                  <span>{dailyQuest.date}</span>
+                </div>
+                {[
+                  { id: 'lesson', icon: '📖', title: 'أكمل درسًا', detail: 'أنهِ مغامرة تعليمية كاملة', value: Math.min(dailyQuest.lessonsCompleted, 1), target: 1 },
+                  { id: 'xp', icon: '⭐', title: 'اجمع 50 XP', detail: 'اجمع النقاط من التحديات والدروس', value: Math.min(dailyQuest.xpEarned, 50), target: 50 },
+                  { id: 'answers', icon: '🧠', title: 'أجب عن 3 أسئلة', detail: 'جاوب إجابات صحيحة أثناء التعلم', value: Math.min(dailyQuest.correctAnswers, 3), target: 3 },
+                ].map(task => {
+                  const done = task.value >= task.target
+                  return (
+                    <div className={`sp-daily-task ${done ? 'completed' : ''}`} key={task.id}>
+                      <span className="sp-task-icon">{done ? '✅' : task.icon}</span>
+                      <div>
+                        <strong>{task.title}</strong>
+                        <small>{task.detail}</small>
+                        <div className="sp-mini-progress"><i style={{ width: `${Math.min((task.value / task.target) * 100, 100)}%` }} /></div>
+                      </div>
+                      <b>{task.value}/{task.target}</b>
+                    </div>
+                  )
+                })}
+                <div className="sp-daily-bonus">
+                  <div>
+                    <strong>🎁 مكافأة إكمال المهام</strong>
+                    <small>{dailyQuest.bonusClaimed ? 'استلمت مكافأتك اليوم!' : 'أكمل المهام الثلاث لتحصل على 30 XP إضافية.'}</small>
+                  </div>
+                  <button
+                    className="sp-button sp-button-primary"
+                    onClick={claimDailyBonus}
+                    disabled={dailyQuest.bonusClaimed || dailyQuest.lessonsCompleted < 1 || dailyQuest.xpEarned < 50 || dailyQuest.correctAnswers < 3}
+                  >{dailyQuest.bonusClaimed ? 'تم الاستلام ✓' : 'استلام +30 XP'}</button>
+                </div>
+              </div>
+              <button className="sp-button sp-button-ghost" onClick={() => setActiveNav('learn')}>← العودة للتعلم</button>
+            </section>
+          ) : activeNav === 'store' ? (
+            renderStore()
+          ) : activeNav === 'leaderboard' ? (
+            <section className="sp-leaderboard">
+              <div className="sp-leaderboard-header">
+                <span>🏆 BAYYAN CHAMPIONS</span>
+                <h1>أبطال بَيِّن</h1>
+                <p>نافس المتعلمين واجمع النقاط واصعد للقمة!</p>
+                <button
+                  className="sp-button sp-button-ghost"
+                  onClick={() => {
+                    setActiveNav('learn')
+                    setLeaderboardError('')
+                  }}
+                >
+                  ← العودة للتعلم
+                </button>
+              </div>
+
+              {leaderboardLoading ? (
+                <p className="sp-leaderboard-message">جاري تحميل الأبطال...</p>
+              ) : leaderboardError ? (
+                <p className="sp-leaderboard-error">{leaderboardError}</p>
+              ) : leaderboard.length === 0 ? (
+                <div className="sp-leaderboard-empty">
+                  <div>🌟</div>
+                  <h2>المنافسة لسه بتبدأ!</h2>
+                  <p>اجمع XP وأنهِ الدروس لتظهر هنا.</p>
+                </div>
+              ) : (
+                <div className="sp-leaderboard-list">
+                  {leaderboard.map((student, index) => (
+                    <div
+                      className={`sp-leaderboard-row ${student.user_id === currentUserId ? 'is-me' : ''} ${index < 3 ? `rank-${index + 1}` : ''}`}
+                      key={student.user_id}
+                    >
+                      <strong className="sp-leaderboard-rank">
+                        {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `#${index + 1}`}
+                      </strong>
+                      <div className="sp-leaderboard-avatar">👤</div>
+                      <div className="sp-leaderboard-student">
+                        <strong>{student.user_id === currentUserId ? 'أنت' : student.display_name}</strong>
+                        {student.user_id === currentUserId && <small>حسابك</small>}
+                      </div>
+                      <strong className="sp-leaderboard-xp">⭐ {student.total_xp} XP</strong>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          ) : phase === 'world' ? (
             <div className="sp-world-layout">
               <section className="sp-learning-column">
                 <div className="sp-welcome-banner">
@@ -1038,7 +1848,7 @@ function SpanishCourse() {
                     })}
                   </div>
                   <div className="sp-path-chest">
-                    <span>🎁</span><div><strong>مكافأة إكمال المسار</strong><small>أكمل الوحدات التسع وافتح إنجازك الكبير!</small></div>
+                    <span>🎁</span><div><strong>مكافأة إكمال المسار</strong><small>أكمل الوحدات الخمسين وافتح إنجازك الكبير!</small></div>
                     <span className="sp-chest-lock">{completedCount === allLessons.length ? '🎉' : '🔒'}</span>
                   </div>
                 </div>
@@ -1062,18 +1872,63 @@ function SpanishCourse() {
 
               <aside className="sp-right-panel">
                 <div className="sp-panel-card sp-daily-card">
-                  <div className="sp-panel-title"><h3>🎯 مهامك اليومية</h3><span>اليوم</span></div>
-                  <div className="sp-daily-task"><span className="sp-task-icon">📖</span>
-                    <div><strong>تعلّم درسًا</strong><small>أكمل مغامرة تعليمية</small><div className="sp-mini-progress"><i style={{ width: completedCount ? '100%' : '0%' }} /></div></div>
-                    <b>{completedCount ? '1/1' : '0/1'}</b>
+                  <div className="sp-panel-title">
+                    <h3>🎯 مهامك اليومية</h3>
+                    <span>{dailyQuest.date}</span>
                   </div>
-                  <div className="sp-daily-task"><span className="sp-task-icon">⭐</span>
-                    <div><strong>اجمع 50 XP</strong><small>استمر في حل التحديات</small><div className="sp-mini-progress"><i style={{ width: `${Math.min((xp / 50) * 100, 100)}%` }} /></div></div>
-                    <b>{Math.min(xp, 50)}/50</b>
-                  </div>
-                  <div className="sp-daily-task"><span className="sp-task-icon">🔥</span>
-                    <div><strong>حافظ على التتابع</strong><small>واصل الإجابة الصحيحة</small><div className="sp-mini-progress"><i style={{ width: `${Math.min((streak / 3) * 100, 100)}%` }} /></div></div>
-                    <b>{Math.min(streak, 3)}/3</b>
+                  {[
+                    {
+                      id: 'lesson',
+                      icon: '📖',
+                      title: 'أكمل درسًا',
+                      detail: 'أنهِ مغامرة تعليمية كاملة',
+                      value: Math.min(dailyQuest.lessonsCompleted, 1),
+                      target: 1,
+                    },
+                    {
+                      id: 'xp',
+                      icon: '⭐',
+                      title: 'اجمع 50 XP',
+                      detail: 'اجمع النقاط من التحديات والدروس',
+                      value: Math.min(dailyQuest.xpEarned, 50),
+                      target: 50,
+                    },
+                    {
+                      id: 'answers',
+                      icon: '🧠',
+                      title: 'أجب عن 3 أسئلة',
+                      detail: 'جاوب إجابات صحيحة أثناء التعلم',
+                      value: Math.min(dailyQuest.correctAnswers, 3),
+                      target: 3,
+                    },
+                  ].map(task => {
+                    const done = task.value >= task.target
+                    return (
+                      <div className={`sp-daily-task ${done ? 'completed' : ''}`} key={task.id}>
+                        <span className="sp-task-icon">{done ? '✅' : task.icon}</span>
+                        <div>
+                          <strong>{task.title}</strong>
+                          <small>{task.detail}</small>
+                          <div className="sp-mini-progress">
+                            <i style={{ width: `${Math.min((task.value / task.target) * 100, 100)}%` }} />
+                          </div>
+                        </div>
+                        <b>{task.value}/{task.target}</b>
+                      </div>
+                    )
+                  })}
+                  <div className="sp-daily-bonus">
+                    <div>
+                      <strong>🎁 مكافأة إكمال المهام</strong>
+                      <small>{dailyQuest.bonusClaimed ? 'استلمت مكافأتك اليوم!' : 'أكمل المهام الثلاث لتحصل على 30 XP إضافية.'}</small>
+                    </div>
+                    <button
+                      className="sp-button sp-button-primary"
+                      onClick={claimDailyBonus}
+                      disabled={dailyQuest.bonusClaimed || dailyQuest.lessonsCompleted < 1 || dailyQuest.xpEarned < 50 || dailyQuest.correctAnswers < 3}
+                    >
+                      {dailyQuest.bonusClaimed ? 'تم الاستلام ✓' : 'استلام +30 XP'}
+                    </button>
                   </div>
                 </div>
                 <div className="sp-panel-card sp-streak-card"><div className="sp-streak-emoji">🔥</div><div><strong>{streak} أيام</strong><p>تتابعك الحالي</p></div><span>حافظ على حماسك!</span></div>
