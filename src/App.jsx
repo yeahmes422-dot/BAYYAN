@@ -73,8 +73,8 @@ const languages = [
     name: 'الألمانية',
     englishName: 'Deutsch',
     description: 'ابدأ اكتشاف اللغة الألمانية ومفرداتها.',
-    status: 'قريبًا',
-    available: false,
+    status: 'متاحة الآن',
+    available: true,
     color: 'language-dark',
   },
   {
@@ -83,8 +83,8 @@ const languages = [
     name: 'الإيطالية',
     englishName: 'Italiano',
     description: 'افتح لنفسك بابًا جديدًا للتعلم والتواصل.',
-    status: 'قريبًا',
-    available: false,
+    status: 'متاحة الآن',
+    available: true,
     color: 'language-purple',
   },
 ]
